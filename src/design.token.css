@@ -62,7 +62,23 @@
   --header-height: 78px;
   --transition-tactile: 150ms cubic-bezier(0.2, 0, 0, 1);
 }
+/* Hero heading */
+.hero-title {
+  font-size: clamp(48px, 6vw, 88px);
+  line-height: 0.98;
+}
 
+/* Section heading */
+.section-heading h2 {
+  font-size: clamp(36px, 4vw, 64px);
+  line-height: 1.05;
+}
+
+/* Card heading */
+.development-card h2 {
+  font-size: clamp(40px, 4vw, 60px);
+  line-height: 1;
+}
 
 @media (max-width: 640px) {
   :root {

@@ -81,3 +81,22 @@
 .department-member h3{margin:0;color:var(--color-primary-deep);font:700 22px/1.2 var(--font-serif)}
 .department-member p{margin:4px 0 0}
 @media(max-width:640px){.department-group-photo{margin-bottom:28px}.department-member-photo,.department-member-initial{width:60px;height:60px;flex-basis:60px}}
+.hero-image-wrapper {width: 100%;overflow: hidden;}
+.hero-image-wrapper img {display: block;width: 100%;height: clamp(420px, 38vw, 680px);object-fit: cover;object-position: center;}
+/* Hero heading */
+.hero-title {
+  font-size: clamp(48px, 6vw, 88px);
+  line-height: 0.98;
+}
+
+/* Section heading */
+.section-heading h2 {
+  font-size: clamp(36px, 4vw, 64px);
+  line-height: 1.05;
+}
+
+/* Card heading */
+.development-card h2 {
+  font-size: clamp(40px, 4vw, 60px);
+  line-height: 1;
+}
