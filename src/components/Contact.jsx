@@ -7,7 +7,12 @@ const Contact = () => {
   const onSubmit = async event => {
     event.preventDefault()
     const formData = new FormData(event.target)
-    formData.append("access_key", "f029b709-11be-4b68-8e90-c02914b101c1")
+    const accessKey = import.meta.env.VITE_WEB3FORMS_KEY
+    if (!accessKey) {
+      setResult("Form kontak sedang tidak tersedia. Silakan hubungi kami melalui media sosial.")
+      return
+    }
+    formData.append("access_key", accessKey)
 
     const response = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -29,8 +34,8 @@ const Contact = () => {
               Kenali Kami Lebih Dekat
             </h2>
             {/* Paragraf*/}
-            <div className="border-l-4 border-brand-dark pl-4 mb-10">
-              <p className="text-gray-700 text-lg leading-relaxed max-w-3xl font-body">
+            <div className="border-l-2 border-brand-dark pl-4 mb-10">
+              <p className="text-gray-700 leading-relaxed max-w-3xl font-body">
                 Punya pertanyaan, saran, atau ingin bekerja sama? Kami siap membantu Anda.  
                 Kirimkan pesan melalui formulir dan sosial media kami, atau kunjungi lokasi kami untuk mendapatkan informasi lebih lanjut.
               </p>

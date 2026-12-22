@@ -22,3 +22,30 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.staging.example
+
+# Dependencies and build
+node_modules/
+dist/
+.vite/
+
+# Local development and temporary files
+.vite/
+supabase/.temp/
+.gitignore.safety-backup
+restore-tracked.patch
+
+# Local migration backup
+migration-assets/
+
+# Local backup and temporary files
+migration-assets/
+.vite/
+supabase/.temp/
+.gitignore.safety-backup
+restore-tracked.patch

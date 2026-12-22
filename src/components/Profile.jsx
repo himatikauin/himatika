@@ -1,14 +1,9 @@
 // --- components/Profile.jsx ---
-import React, { useState } from "react";
-// Perbaiki import: nama file 'kabinet' (bukan cabinets) dan nama variabel 'cabinetData'
+import React from "react";
 import { cabinetData } from "../data/kabinet"; 
-import { bidangList } from "../data/bidang";
-import BidangModal from "./BidangModal";
-import logoHimatikaPlain from "../assets/brand/himaPlain.webp"
+import Stats from "./Stats";
 
-const Profile = () => {
-  const [selectedBidang, setSelectedBidang] = useState(null);
-
+const Profile = ({ stats = [] }) => {
   return (
     // Sesuaikan padding/margin agar tidak tertutup navbar
     <section id="profil" className="relative rounded-t-[5rem] -top-5 pt-20 bg-brand-bg bg-brand-bg min-h-screen">
@@ -17,17 +12,11 @@ const Profile = () => {
         {/* --- IDENTITAS KABINET --- */}
         <div className="text-center mb-12">
           <div className="flex mb-6 gap-3 justify-center">
-            {/* Logo Hima + Kabinet*/}
-            {/* <img 
-              src={logoHimatikaPlain} 
-              alt="Logo Himatika" 
-              className="h-40 drop-shadow-lg"
-            /> */}
-            <img
+            {/* <img
               src={cabinetData.logo}
               alt={`Logo ${cabinetData.nama}`}
               className="h-20 sm:h-40 drop-shadow-lg"
-            />
+            /> */}
           </div>
           
           <h2 className="text-4xl font-title text-brand-dark font-bold uppercase mb-2">
@@ -46,10 +35,17 @@ const Profile = () => {
               {cabinetData.deskripsi}
             </p>
             <p className="text-brand-dark font-bold text-lg">
-              "{cabinetData.moto}"
+              {cabinetData.moto}
             </p>
           </div>
         </div>
+
+        {/* --- STATISTIK (P-04): tahun perjalanan otomatis + angka dari admin --- */}
+        {stats.length > 0 && (
+          <div className="max-w-5xl mx-auto mb-12">
+            <Stats stats={stats} />
+          </div>
+        )}
 
         {/* --- VISI & MISI --- */}
         <div className="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto mb-20 bg-white p-8 rounded-2xl shadow-sm">
@@ -70,46 +66,6 @@ const Profile = () => {
         </div>
 
         <div className="border-b-4 border-brand-red/50"></div>
-
-        {/* --- GRID BIDANG --- */}
-        {/* <div className="text-center mb-10">
-          <h3 className="text-3xl font-title text-brand-dark font-bold mb-2">
-            Struktur & Bidang
-          </h3>
-          <p className="text-gray-600 text-left">
-            Sembilan bidang menjadi denyut nadi HIMATIKA — PI, PKEAK, PAO, PO, PS, PPM, KP, PM, dan PKW.<br></br>
-            <br></br>Masing-masing diisi oleh individu dengan karakter dan cerita yang berbeda, namun disatukan oleh semangat belajar, kolaborasi, dan profesionalisme. Bersama, kami menjaga integritas HIMATIKA sebagai ruang bertumbuh dan berkarya.
-          </p>
-        </div> */}
-
-        {/* <div className="flex flex-row content-center justify-evenly flex-wrap  items-center gap-2">
-          {bidangList.map((bidang) => (
-            <div
-              key={bidang.id}
-              onClick={() => setSelectedBidang(bidang)}
-              className="cursor-pointer group flex flex-col items-center"
-            >
-              <div className="bg-white w-20 h-20 flex items-center justify-center rounded-full shadow-md group-hover:shadow-xl transition-all duration-300 border-4 border-transparent">
-                <img 
-                    src={bidang.logo} 
-                    alt={bidang.name}
-                    className="h-16 w-16 object-contain" 
-                />
-              </div>
-              <p className="mt-4 font-bold text-lg text-brand-dark group-hover:text-brand-yellow transition-colors">
-                {bidang.name}
-              </p>
-            </div>
-          ))}
-        </div> */}
-
-        {/* --- MODAL --- */}
-        {/* {selectedBidang && (
-          <BidangModal 
-            bidang={selectedBidang} 
-            onClose={() => setSelectedBidang(null)} 
-          />
-        )} */}
       </div>
     </section>
     

@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from "react"
 import { MenuIcon, XIcon } from "./icons"
-import logoHimatika from "../assets/brand/hima.webp"
+import { imageKitUrl } from "../lib/imagekit"
 
 const Navbar = ({ navLinks, activeSection }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+
+  // URL Logo ImageKit (ditambah ?tr=w-100 agar ringan)
+  const logoHimatika = imageKitUrl("/assets/brand/logo_himatika_plain.webp", "tr=w-100");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,9 +35,11 @@ const Navbar = ({ navLinks, activeSection }) => {
             {/* Logo */}
             <a href="#home" className="flex items-center gap-2">
               <img
-                src={logoHimatika}
+                src={logoHimatika} // Menggunakan URL ImageKit
                 alt="Logo HIMATIKA"
                 className="w-12"
+                onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = "/hima.svg" }} // belum diunggah ke ImageKit -> pakai logo lokal
+                // Logo Navbar jangan di-lazy load karena harus muncul duluan
               />
             </a>
 

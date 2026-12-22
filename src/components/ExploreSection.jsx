@@ -1,11 +1,11 @@
 import React, { useEffect, useRef } from "react";
-import { exploreItems } from "../data/explore";
+import { exploreItems as fallbackExploreItems } from "../data/explore";
 import ExploreCard from "./ExploreCard";
 
-const ExploreSection = () => {
+const ExploreSection = ({ items: contentItems = fallbackExploreItems }) => {
   const scrollRef = useRef(null);
 
-  const items = [...exploreItems].reverse();
+  const items = [...contentItems].reverse();
   const loopItems = [...items, ...items, ...items];
 
   useEffect(() => {

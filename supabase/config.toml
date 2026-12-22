@@ -1,0 +1,5 @@
+﻿# Supabase CLI project configuration for HIMATIKA only.
+project_id = "mzbzjsgxldduyhpnxxii"
+
+[functions.imagekit]
+verify_jwt = true

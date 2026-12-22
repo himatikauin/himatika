@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4A070A">
+  <meta name="description" content="Website resmi Himpunan Mahasiswa Pendidikan Matematika UIN Sunan Gunung Djati Bandung.">
+  <title>HIMATIKA UIN SGD Bandung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--red:#8C0F15;--red-hover:#730B10;--maroon:#4A070A;--accent:#D9782B;--accent-soft:#F7E5D6;--cream:#F9F5EE;--surface:#FFFDF8;--muted:#F2ECE1;--ink:#1F1918;--text:#4A423E;--subtle:#786E68;--line:#D6CBB9;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Poppins',sans-serif;--gutter:32px;--space:100px;--max:1240px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.65 var(--sans)}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}.wrap{width:min(var(--max),calc(100% - 2*var(--gutter)));margin:auto}
+    .header{height:78px;padding:0 var(--gutter);display:flex;align-items:center;justify-content:space-between;background:var(--surface);border-bottom:2px solid var(--maroon);position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:11px;color:var(--maroon);font-size:18px;font-weight:700;letter-spacing:-.04em;line-height:1}.brand-mark{width:39px;height:39px;display:grid;place-items:center;background:var(--maroon);color:white;font:700 25px var(--serif)}.brand small{display:block;font-size:8px;letter-spacing:.12em;margin-top:5px}.nav{display:flex;align-items:center;gap:32px;font-size:12px;font-weight:600}.nav a:not(.nav-cta):hover{color:var(--accent)}.nav a:focus-visible,.brand:focus-visible,.btn:focus-visible,.menu:focus-visible,.event-row:focus-visible,.program:focus-visible,.close:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.nav-cta{display:flex;gap:8px;align-items:center;padding:10px 14px;background:var(--red);color:white;border:2px solid var(--maroon);box-shadow:3px 3px 0 var(--maroon)}.nav-cta{display:flex;align-items:center;padding:10px 14px;background:var(--red);color:white;border:2px solid var(--maroon);box-shadow:3px 3px 0 var(--maroon)}.nav-cta:hover{background:var(--accent);color:var(--maroon)}.menu{display:none;border:0;background:none;color:var(--maroon);font-size:11px;font-weight:700}
+    .hero{height:min(710px,calc(100vh - 78px));min-height:550px;position:relative;display:flex;align-items:center;color:white;background:var(--maroon);overflow:hidden}.hero>img,.hero:after{position:absolute;inset:0;width:100%;height:100%}.hero>img{object-fit:cover;filter:grayscale(25%)}.hero:after{content:"";background:linear-gradient(90deg,rgba(35,3,6,.91),rgba(49,5,8,.68) 52%,rgba(49,5,8,.15)),linear-gradient(0deg,rgba(30,0,0,.4),transparent 55%)}.hero-content{position:relative;z-index:1}.eyebrow{font-size:10px;letter-spacing:.16em;font-weight:600}.hero h1{font:700 clamp(55px,7vw,94px)/.9 var(--serif);letter-spacing:-.055em;margin:32px 0 22px}.hero h1 em{font-weight:500;color:var(--accent)}.hero-copy{max-width:480px;color:#f0e5e2;font-size:14px;margin-bottom:28px}.btn{display:inline-flex;align-items:center;gap:12px;padding:12px 17px;border:2px solid var(--maroon);font-size:11px;font-weight:700;cursor:pointer;transition:.15s}.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--maroon)}.btn-light{background:var(--accent);color:var(--maroon);border-color:var(--accent);box-shadow:5px 5px 0 white}.btn-light:hover{box-shadow:2px 2px 0 white}.hero-index{position:absolute;bottom:0;left:0;right:0;z-index:1;padding:12px var(--gutter);border-top:1px solid #ffffff66;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.14em}
+    section{padding:var(--space) 0}.section-label{display:flex;gap:14px;border-bottom:2px solid var(--accent);padding-bottom:13px;color:var(--red);font-size:10px;font-weight:700;letter-spacing:.16em}.section-label span:first-child{color:var(--subtle)}h2{font:700 clamp(48px,6vw,76px)/.88 var(--serif);letter-spacing:-.065em;color:var(--maroon);margin:0}h2 em{font-weight:500;color:var(--red)}.intro-head,.heading-row,.events-head{display:flex;justify-content:space-between;align-items:flex-end;gap:35px;margin:35px 0}.intro-head p,.heading-row p,.events-head p{max-width:310px;color:var(--text);font-size:13px;margin:0 0 5px}.intro-photo{height:clamp(320px,43vw,500px);position:relative;border:2px solid var(--maroon);box-shadow:6px 6px 0 var(--maroon);overflow:hidden;background:var(--maroon)}.intro-photo>img{display:block;width:100%;height:100%;object-fit:cover}.photo-caption{position:absolute;top:0;left:0;background:var(--maroon);color:white;padding:8px 13px;font-size:9px;letter-spacing:.13em;z-index:1}.stats{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--maroon);border-top:0}.stat{min-height:125px;padding:20px;border-right:1px solid var(--maroon);display:flex;flex-direction:column;justify-content:center}.stat:last-child{border:0}.stat strong{font:700 51px/.9 var(--serif);color:var(--maroon)}.stat strong span{color:var(--accent)}.stat small{font-size:9px;letter-spacing:.12em;color:var(--subtle);margin-top:9px}.stat-note p{font-size:11px;margin:0 0 8px}.stat-note a{font-size:10px;color:var(--red);font-weight:700;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}.intro-desc{max-width:800px;margin:30px 0 0 auto;color:var(--text);line-height:1.9}
+    .archive{background:var(--muted)}.programs,.explorations{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.program{background:var(--surface);border:1.5px solid var(--maroon);box-shadow:4px 4px 0 #4a070a22;cursor:pointer;transition:.2s}.program:hover,.explore-card:hover{transform:translateY(-4px);box-shadow:6px 6px 0 var(--maroon)}.program-img{height:170px;position:relative}.program-img img,.explore-img img{width:100%;height:100%;object-fit:cover}.program-img img{display:block}.index{position:absolute;top:9px;left:9px;background:var(--accent);color:var(--maroon);padding:4px 8px;font-size:9px}.program-body{padding:16px}.tag{font-size:9px;letter-spacing:.13em;font-weight:700;color:var(--red);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}.program h3,.explore-card h3{font:700 25px/1 var(--serif);color:var(--maroon);margin:9px 0}.program p{font-size:10px;line-height:1.6;color:var(--text);min-height:52px}.detail-link,.text-link{color:var(--red);font-size:10px;font-weight:700}.detail-link:after,.text-link:after{content:' ';display:inline-block;width:18px;height:2px;background:var(--accent);vertical-align:middle;margin-left:6px}.outline{margin-top:28px;background:transparent;color:var(--maroon);box-shadow:4px 4px 0 var(--maroon)}
+    .explore{background:#FDF2F2}.explore-card{background:var(--surface);border:1.5px solid var(--maroon);padding:9px;transition:.2s}.explore-img{height:150px;position:relative}.explore-img b{position:absolute;bottom:0;left:0;padding:4px 8px;background:var(--maroon);color:white;font-size:10px}.meta{display:flex;justify-content:space-between;gap:6px;margin:12px 0 7px;font-size:8px;letter-spacing:.1em;color:var(--red);font-weight:700}.meta span{border-left:3px solid var(--accent);padding-left:7px}.meta time{color:var(--subtle)}.explore-card h3{font-size:22px;min-height:46px}.explore-tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin:0 0 20px}.explore-search{min-width:min(280px,100%);display:flex;align-items:center;gap:9px;padding:10px 13px;border:1.5px solid var(--maroon);background:var(--surface)}.explore-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;font:12px var(--sans);color:var(--ink)}.explore-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}.filter-chip{padding:8px 13px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font:600 10px var(--sans);cursor:pointer;transition:.15s}.filter-chip:hover,.filter-chip.active{border-color:var(--maroon);background:var(--maroon);color:white}.explore-count{align-self:center;color:var(--subtle);font-size:10px}.explorations{grid-template-columns:repeat(4,minmax(0,1fr))}.explore-card{cursor:pointer}.explore-empty{grid-column:1/-1;padding:36px 16px;border:1px dashed var(--line);text-align:center;color:var(--subtle);font-size:12px}
+    .events{background:var(--surface)}.event-list{border-top:2px solid var(--maroon)}.event-row{width:100%;display:grid;grid-template-columns:55px 1fr 170px 25px;align-items:center;gap:15px;padding:19px 8px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer}.event-row:hover{background:var(--accent-soft)}.event-row:hover .event-name b{color:var(--red)}.event-no{font:600 18px var(--serif);color:var(--accent)}.event-name b{display:block;font:700 25px/1 var(--serif);color:var(--maroon)}.event-name small{display:block;font-size:10px;color:var(--subtle);margin-top:5px}.event-tag{font-size:9px;color:var(--subtle);letter-spacing:.1em}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12%;padding-top:42px}.contact-copy h2{margin-bottom:25px}.contact-copy p{max-width:420px;color:var(--text);font-size:13px}.social{display:inline-block;margin-top:20px;padding-bottom:7px;border-bottom:2px solid var(--accent);color:var(--maroon);font-size:12px;font-weight:700}.form{display:flex;flex-direction:column;gap:17px}.form label{display:flex;flex-direction:column;gap:7px;font-size:9px;letter-spacing:.12em;font-weight:700;color:var(--maroon)}.form input,.form textarea{width:100%;padding:12px 14px;background:var(--surface);border:1.5px solid var(--maroon);border-radius:0;font:12px var(--sans);letter-spacing:0}.form textarea{resize:vertical}.btn-primary{background:var(--red);color:white;box-shadow:4px 4px 0 var(--maroon);align-self:flex-start}.btn-primary:hover{background:var(--accent);color:var(--maroon);border-color:var(--maroon)}.success{font-size:11px;color:#15803d}
+    .map{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background-color:#e9e2d5;background-image:linear-gradient(#f9f5eebf,#f9f5eebf),url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1600&q=70');background-size:cover;background-position:center}.map strong{color:var(--red);border-bottom:2px solid var(--accent);padding-bottom:7px;font-size:12px;letter-spacing:.1em}.map p{font-size:11px;color:var(--text)}.map a{font-size:10px;font-weight:700;color:var(--maroon)}
+    footer{background:var(--maroon);color:white;padding:40px 0 16px}.footer-top{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding-bottom:30px}.footer-brand{color:white}.footer-brand .brand-mark{background:white;color:var(--maroon)}.footer-top p{font:600 23px/1.1 var(--serif)}.footer-top p em{color:var(--accent)}.footer-links{display:flex;justify-content:flex-end;gap:18px;font-size:10px}.footer-bottom{border-top:1px solid #ffffff55;padding-top:14px;display:flex;justify-content:space-between;gap:10px;font-size:8px;letter-spacing:.1em;color:#e4cfd0}
+    .modal-bg{display:none;position:fixed;inset:0;z-index:30;background:#190204c9;place-items:center;padding:20px}.modal-bg.show{display:grid}.modal{width:min(580px,100%);background:var(--surface);border:2px solid var(--maroon);box-shadow:8px 8px 0 var(--accent);position:relative}.modal>img{width:100%;height:230px;object-fit:cover;display:block}.modal-content{padding:24px}.modal-content h2{font-size:40px;margin:9px 0}.modal-content p{font-size:13px;color:var(--text)}.modal-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.modal-actions .btn{align-self:flex-start}.close{position:absolute;right:0;top:0;border:0;background:var(--accent);color:var(--maroon);color:white;padding:9px;cursor:pointer}
+
+    .event-detail-page{display:none;position:fixed;inset:0;z-index:50;overflow-y:auto;background:var(--cream);overscroll-behavior:contain}.event-detail-page.show{display:block}.detail-topbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px var(--gutter);background:var(--surface);border-bottom:2px solid var(--maroon)}.detail-back{display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border:1.5px solid var(--maroon);background:var(--surface);color:var(--maroon);font:700 11px var(--sans);cursor:pointer}.detail-topbar span{font-size:9px;font-weight:700;letter-spacing:.14em;color:var(--subtle)}.detail-hero{height:clamp(230px,42vh,440px);position:relative;background:var(--maroon);overflow:hidden}.detail-hero img{width:100%;height:100%;object-fit:cover;opacity:.78}.detail-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#190204bd,transparent 75%)}.detail-hero-label{position:absolute;z-index:1;left:max(var(--gutter),calc((100% - var(--max))/2));bottom:28px;color:white;font-size:10px;font-weight:700;letter-spacing:.16em}.detail-wrap{width:min(1000px,calc(100% - 2*var(--gutter)));margin:auto;padding:48px 0 80px}.detail-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:28px;border-bottom:2px solid var(--maroon)}.detail-heading h1{font:700 clamp(44px,7vw,76px)/.92 var(--serif);letter-spacing:-.06em;color:var(--maroon);margin:12px 0}.detail-subtitle{max-width:650px;color:var(--text);font-size:14px}.detail-status{display:inline-block;white-space:nowrap;padding:7px 10px;background:var(--accent-soft);color:var(--maroon);font-size:9px;font-weight:700;letter-spacing:.1em}.detail-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;padding-top:34px}.detail-section{margin-bottom:30px}.detail-section h2{font-size:32px;margin-bottom:13px}.detail-section p,.detail-section li{font-size:13px;line-height:1.9;color:var(--text)}.detail-section ul{padding-left:19px;margin:10px 0}.detail-facts{border:2px solid var(--maroon);background:var(--surface);box-shadow:5px 5px 0 var(--accent);padding:20px;height:max-content}.detail-facts h2{font-size:30px;margin-bottom:14px}.detail-fact{padding:12px 0;border-top:1px solid var(--line)}.detail-fact small{display:block;color:var(--subtle);font-size:9px;font-weight:700;letter-spacing:.12em}.detail-fact p{margin:4px 0 0;font-size:12px;color:var(--ink);overflow-wrap:anywhere}.detail-highlights{display:flex;flex-wrap:wrap;gap:8px}.detail-highlights span{padding:8px 11px;background:var(--accent-soft);color:var(--maroon);font-size:10px;font-weight:700}.detail-documentation{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.detail-documentation img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line)}.detail-link-button{display:inline-flex;margin-top:14px}
+    @media(max-width:640px){.detail-heading{display:block}.detail-status{margin-top:15px}.detail-grid{grid-template-columns:1fr;gap:20px}.detail-wrap{padding-top:30px}.detail-documentation{grid-template-columns:repeat(2,1fr)}.detail-topbar span{display:none}}
+    
+    /* Profil: copywriting editorial + foto dan statistik */
+    .profile-copy-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(48px,8vw,120px);align-items:start;margin:42px 0 56px}
+    .profile-copy-left h2{font-size:clamp(54px,6vw,78px);line-height:1.02}
+    .profile-copy-left h2 em{color:var(--red)}
+    .profile-copy-right{padding-top:2px}
+    .profile-kicker{display:block;margin-bottom:28px;color:var(--subtle);font-size:10px;font-weight:700;letter-spacing:.15em}
+    .profile-copy-right h2{font-size:clamp(54px,6vw,78px);line-height:.98;margin-bottom:26px}
+    .profile-copy-right h2 em{color:var(--accent)}
+    .profile-copy-right p{margin:0 0 18px;color:var(--text);font-size:14px;line-height:1.95}
+    .profile-cta-row{display:flex;align-items:center;gap:30px;margin-top:34px}
+    .profile-founded{padding:7px 0 7px 17px;border-left:5px solid var(--accent)}
+    .profile-founded strong{display:block;color:var(--maroon);font:700 29px/1 var(--serif)}
+    .profile-founded small{display:block;margin-top:8px;color:var(--subtle);font-size:9px;font-weight:700;letter-spacing:.13em}
+    .about-link{margin:0;padding:0 0 8px;border-bottom:2px solid var(--red);font-size:12px}
+    .intro-photo{margin-top:0}
+    .stats-three{grid-template-columns:repeat(3,minmax(0,1fr));border-top:0}
+    .stats-three .stat{min-height:125px}
+    .stats-three .stat:last-child{border-right:0}
+    @media(max-width:760px){.profile-copy-grid{grid-template-columns:1fr;gap:30px;margin:30px 0 38px}.profile-copy-left h2,.profile-copy-right h2{font-size:clamp(48px,10vw,68px)}.profile-kicker{margin-bottom:16px}.profile-copy-right h2{margin-bottom:20px}.profile-copy-right p{font-size:13px}.profile-cta-row{gap:20px;flex-wrap:wrap;margin-top:25px}}
+
+    /* Pembaruan layout profil, UKB, dan detail acara */
+    .stats-three{grid-template-columns:repeat(3,minmax(0,1fr));border-top:0}
+    .stats-three .stat{min-height:145px}
+    .stats-three .stat:last-child{border-right:0}
+    /* Statistik menyatu sebagai panel overlay pada foto profil */
+    .intro-photo .stats-overlay.stats-three{position:absolute;left:0;bottom:0;z-index:2;width:min(680px,72%);grid-template-columns:repeat(3,minmax(0,1fr));background:var(--maroon);border:2px solid var(--cream);border-left:0;border-bottom:0;box-shadow:6px -6px 0 var(--accent);color:var(--surface)}
+    .intro-photo .stats-overlay .stat{min-height:92px;padding:15px 22px;border-right:1px solid rgba(255,255,255,.42);border-bottom:0}
+    .intro-photo .stats-overlay .stat:last-child{border-right:0}
+    .intro-photo .stats-overlay .stat strong{font-size:clamp(30px,4vw,45px);color:var(--surface)}
+    .intro-photo .stats-overlay .stat strong span{color:var(--accent)}
+    .intro-photo .stats-overlay .stat small{margin-top:6px;color:#E9DCD5;font-size:8px;line-height:1.4}
+    .ukb-section{background:#F0EBDD}
+    .ukb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .ukb-card{position:relative;min-height:245px;padding:30px 28px;background:var(--surface);border:2px solid var(--maroon);box-shadow:6px 6px 0 var(--maroon);overflow:hidden;transition:transform .2s,box-shadow .2s}
+    .ukb-card:hover{transform:translateY(-4px);box-shadow:8px 8px 0 var(--maroon)}
+    .ukb-card:after{content:attr(data-mark);position:absolute;right:14px;top:24px;font:700 clamp(60px,7vw,92px)/1 var(--serif);letter-spacing:-.08em;color:#F3E8E5;pointer-events:none}
+    .ukb-card small{position:relative;z-index:1;color:var(--subtle);font-size:9px;font-weight:700;letter-spacing:.15em}
+    .ukb-card h3{position:relative;z-index:1;margin:44px 0 12px;color:var(--maroon);font:700 34px/1 var(--serif)}
+    .ukb-card p{position:relative;z-index:1;max-width:330px;min-height:42px;margin:0 0 20px;color:var(--text);font-size:12px;line-height:1.7}
+    .ukb-card a{position:relative;z-index:1;color:var(--red);font-size:11px;font-weight:700}
+    .detail-topbar{position:sticky;top:0}
+    .detail-hero{height:clamp(210px,34vh,360px)}
+    .detail-wrap{width:min(1120px,calc(100% - 2*var(--gutter)));padding:58px 0 90px}
+    .detail-heading{align-items:flex-end;padding-bottom:34px}
+    .detail-heading h1{max-width:850px;font-size:clamp(48px,7vw,88px);margin:14px 0 10px}
+    .detail-subtitle{font-size:15px;line-height:1.7;margin:0}
+    .detail-grid{grid-template-columns:minmax(0,1.55fr) minmax(280px,.75fr);gap:clamp(28px,5vw,72px);padding-top:42px;align-items:start}
+    .detail-main{min-width:0}
+    .detail-section{padding:0 0 26px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+    .detail-section h2{font-size:36px}
+    .detail-facts{position:sticky;top:86px;padding:25px;box-shadow:7px 7px 0 var(--accent)}
+    .detail-facts-kicker{display:block;margin-bottom:9px;color:var(--red);font-size:9px;font-weight:700;letter-spacing:.16em}
+    .detail-facts h2{font-size:34px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+    .detail-fact{padding:14px 0}
+    .detail-fact p{font-size:13px;line-height:1.65}
+    .detail-documentation{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .detail-documentation img{aspect-ratio:16/10}
+
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+    @media(max-width:900px){.programs,.explorations{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--maroon)}.footer-top{grid-template-columns:1fr 1fr;gap:20px}.footer-links{grid-column:1/-1;justify-content:flex-start}}
+    @media(max-width:640px){:root{--gutter:18px;--space:65px}.header{height:68px}.menu{display:block}.nav{display:none;position:absolute;top:66px;left:0;right:0;padding:18px;background:var(--surface);border-bottom:2px solid var(--maroon);flex-direction:column;align-items:stretch;gap:0}.nav.open{display:flex}.nav a{padding:11px 0;border-bottom:1px solid var(--line)}.nav .nav-cta{justify-content:center;margin-top:10px;padding:11px}.hero{height:calc(88vh - 68px);min-height:540px}.hero h1{font-size:clamp(48px,13vw,68px)}.hero-copy{font-size:12px}.hero-index{font-size:7px}.intro-head,.heading-row,.events-head{flex-direction:column;align-items:flex-start;gap:16px}.intro-photo{height:250px}.stat{padding:15px;min-height:105px}.stat strong{font-size:42px}.stat small{font-size:8px}.programs,.explorations{gap:10px}.program-img{height:120px}.program-body{padding:11px}.program h3{font-size:21px}.program p{font-size:9px;min-height:70px}.explore-img{height:115px}.explore-card{padding:7px}.explore-tools{align-items:stretch}.explore-search{width:100%}.explore-card h3{font-size:19px;min-height:65px}.meta{flex-direction:column;font-size:7px}.event-row{grid-template-columns:28px 1fr 20px;gap:9px;padding:15px 2px}.event-tag{display:none}.event-name b{font-size:22px}.event-name small{font-size:9px}.contact-grid{grid-template-columns:1fr;gap:32px;padding-top:30px}.footer-top{grid-template-columns:1fr;gap:15px}.footer-links{grid-column:auto;flex-wrap:wrap}.footer-bottom{flex-wrap:wrap;font-size:7px}.footer-bottom span:nth-child(2){display:none}}
+    @media(max-width:900px){.ukb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-three{grid-template-columns:repeat(3,minmax(0,1fr))}.detail-grid{grid-template-columns:minmax(0,1fr) 280px;gap:24px}}
+    @media(max-width:640px){.ukb-grid{grid-template-columns:1fr;gap:14px}.ukb-card{min-height:210px;padding:24px}.ukb-card h3{margin-top:34px}.stats-three{grid-template-columns:1fr}.stats-three .stat{min-height:95px;border-right:0;border-bottom:1px solid var(--maroon)}.stats-three .stat:last-child{border-bottom:0}.intro-photo{height:300px}.intro-photo .stats-overlay.stats-three{left:8px;bottom:8px;width:calc(100% - 16px);grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--cream);box-shadow:4px -4px 0 var(--accent)}.intro-photo .stats-overlay .stat{min-height:72px;padding:10px 7px;text-align:center;border-right:1px solid rgba(255,255,255,.35)}.intro-photo .stats-overlay .stat strong{font-size:29px}.intro-photo .stats-overlay .stat small{font-size:7px;letter-spacing:.06em}.about-copy{margin-top:22px}.detail-hero{height:220px}.detail-wrap{padding-top:32px}.detail-heading{display:block}.detail-heading h1{font-size:50px}.detail-status{margin-top:15px}.detail-grid{grid-template-columns:1fr;gap:24px}.detail-facts{position:static;order:-1}.detail-documentation{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-topbar{padding:12px var(--gutter)}.detail-topbar span{display:none}}
+  </style>
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="#home"><span class="brand-mark">Σ</span><span>HIMATIKA<small>UIN SUNAN GUNUNG DJATI BANDUNG</small></span></a>
+  <button class="menu" id="menuBtn" aria-label="Buka navigasi" aria-controls="nav" aria-expanded="false">☰ MENU</button>
+  <nav class="nav" id="nav"><a href="#home">Beranda</a><a href="#profil">Profil</a><a href="#ukb">UKB</a><a href="#eksplorasi">Eksplorasi</a><a href="#event">Acara</a><a href="#kontak">Kontak</a><a class="nav-cta" href="#kontak">Hubungi Kami</a></nav>
+</header>
+<main>
+  <section class="hero" id="home">
+    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=2200&q=90" alt="Kegiatan mahasiswa">
+    <div class="wrap hero-content"><div class="eyebrow">HIMPUNAN MAHASISWA PENDIDIKAN MATEMATIKA — EST. 1999</div><h1>Lebih dari sekadar <em>angka,</em><br>kami adalah keluarga.</h1><p class="hero-copy">Ruang untuk bertumbuh, berkarya, dan saling menguatkan bagi mahasiswa Pendidikan Matematika UIN Sunan Gunung Djati Bandung.</p><a class="btn btn-light" href="#event">Jelajahi kegiatan</a><a class="btn btn-light" href="#profil">Kenali HIMATIKA</a></div>
+    <div class="hero-index"><span>HIMATIKA / BANDUNG</span><span>SCROLL TO EXPLORE ↓</span></div>
+  </section>
+  <section id="profil"><div class="wrap"><div class="section-label"><span>01 /</span>TENTANG KAMI</div><div class="intro-photo"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1800&q=85" alt="Kebersamaan mahasiswa"><span class="photo-caption">HIMATIKA — TUMBUH BERSAMA SEJAK 1999</span><div class="stats stats-three stats-overlay" aria-label="Statistik HIMATIKA"><div class="stat"><strong>27<span>+</span></strong><small>TAHUN PERJALANAN</small></div><div class="stat"><strong>9</strong><small>BIDANG ORGANISASI</small></div><div class="stat"><strong>5</strong><small>PROGRAM KERJA UNGGULAN</small></div></div></div><div class="profile-copy-grid"><div class="profile-copy-left"><h2>Satu himpunan,<br>banyak cerita,<br><em>satu keluarga.</em></h2></div><div class="profile-copy-right"><span class="profile-kicker">MENGENAL HIMATIKA</span><h2>Tempat ide<br>menjadi <em>aksi.</em></h2><p>HIMATIKA merupakan Himpunan Mahasiswa Pendidikan Matematika di UIN Sunan Gunung Djati Bandung. Sejak berdiri pada <b>2 Desember 1999</b>, HIMATIKA menjadi ruang bagi mahasiswa untuk mengembangkan potensi, mempererat kekeluargaan, dan berkontribusi melalui berbagai kegiatan.</p><p>Website ini menjadi pintu untuk mengenal identitas organisasi, mengikuti agenda, serta menemukan karya dan ruang pengembangan yang ada di HIMATIKA.</p><div class="profile-cta-row"><div class="profile-founded"><strong>02.12.1999</strong><small>TANGGAL BERDIRI</small></div><a class="text-link about-link" href="#ukb">Kenali lebih dekat</a></div></div></div></div></section>
+  <section class="ukb-section" id="ukb"><div class="wrap"><div class="section-label"><span>02 /</span>RUANG PENGEMBANGAN</div><div class="heading-row"><h2>Temukan ruang<br><em>bertumbuh.</em></h2><p>Lebih dekat dengan bidang, komunitas, dan ruang pengembangan yang hadir di lingkungan HIMATIKA.</p></div><div class="ukb-grid" id="ukbGrid"></div></div></section>
+  <section class="archive"><div class="wrap"><div class="section-label"><span>03 /</span>JEJAK PRESTASI & KONTRIBUSI</div><div class="heading-row"><h2>Ruang untuk<br><em>berdampak.</em></h2><p>Setiap program adalah cerita tentang gagasan yang diwujudkan bersama.</p></div><div class="programs" id="programs"></div><a class="btn outline" href="#event">Semua program</a></div></section>
+  <section class="explore" id="eksplorasi"><div class="wrap"><div class="section-label"><span>04 /</span>KANAL EKSPLORASI</div><div class="heading-row"><h2>Temukan sisi<br><em>lain HIMATIKA.</em></h2><p>Gagasan, cerita, dan dokumentasi yang merekam perjalanan kami.</p></div>
+    <div class="explore-tools"><label class="explore-search"><span aria-hidden="true">⌕</span><input id="exploreSearch" type="search" placeholder="Cari konten eksplorasi..." aria-label="Cari konten eksplorasi"></label><span class="explore-count" id="exploreCount" aria-live="polite"></span></div>
+    <div class="explore-filters" id="exploreFilters" aria-label="Filter kategori eksplorasi"></div>
+    <div class="explorations" id="explorations" aria-live="polite"></div>
+  </div></section>
+  <section id="event"><div class="wrap"><div class="section-label"><span>05 /</span>KEGIATAN KAMI</div><div class="events-head"><h2>Bergerak bersama,<br><em>bertumbuh bersama.</em></h2><p>Berikut adalah beberapa program kerja unggulan yang kami selenggarakan.</p></div><div class="event-list" id="eventList"></div></div></section>
+  <section id="kontak"><div class="wrap"><div class="section-label"><span>06 /</span>TERHUBUNG DENGAN KAMI</div><div class="contact-grid"><div class="contact-copy"><h2>Kenali kami<br>lebih <em>dekat.</em></h2><p>Punya pesan, cerita, atau kenangan yang ingin dibagikan? Atau sekadar ingin menyapa kami?</p><p>Setiap pesan yang kamu bagikan akan menjadi bagian dari perjalanan kami bersama.</p><a class="social" href="https://instagram.com" target="_blank" rel="noreferrer">◎ &nbsp; @himatika_uinsgd</a></div><form class="form" id="contactForm"><label>SIAPA NAMAMU?<input name="name" required placeholder="Nama lengkap"></label><label>BOLEH TULIS EMAILMU YA<input name="email" type="email" required placeholder="nama@email.com"></label><label>TULIS PESAN ATAU CERITAMU<textarea name="message" rows="4" required placeholder="Ceritakan sesuatu kepada kami..."></textarea></label><button class="btn btn-primary" type="submit">Kirim pesan untuk kami</button><p class="success" id="formStatus" aria-live="polite"></p></form></div></div></section>
+  <section class="map"><strong>⌖ &nbsp; UIN SUNAN GUNUNG DJATI BANDUNG</strong><p>Jl. Cimencrang, Panyileukan, Kota Bandung, Jawa Barat</p><a href="https://maps.google.com/?q=UIN+Sunan+Gunung+Djati+Bandung" target="_blank" rel="noreferrer">Lihat lokasi</a></section>
+</main>
+<footer><div class="wrap"><div class="footer-top"><a class="brand footer-brand" href="#home"><span class="brand-mark">Σ</span><span>HIMATIKA<small>UIN SUNAN GUNUNG DJATI BANDUNG</small></span></a><p>Lebih dari sekadar angka.<br><em>Kami adalah keluarga.</em></p><div class="footer-links"><a href="#profil">Tentang</a><a href="#event">Program</a><a href="#ukb">UKB</a><a href="#eksplorasi">Eksplorasi</a><a href="#kontak">Kontak</a></div></div><div class="footer-bottom"><span>© 2026 HIMATIKA UIN SGD BANDUNG</span><span>DIBANGUN DENGAN SEMANGAT KEBERSAMAAN</span><a href="#home">KEMBALI KE ATAS ↑</a></div></div></footer>
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><button class="close" id="closeModal" aria-label="Tutup modal">✕</button><img id="modalImage" src="" alt=""><div class="modal-content"><span class="tag" id="modalTag"></span><h2 id="modalTitle"></h2><p id="modalDesc"></p><div class="modal-actions"><button class="btn btn-primary" id="modalMore">Lihat lebih lanjut</button></div></div></div></div>
+<section class="event-detail-page" id="eventDetailPage" aria-hidden="true" aria-labelledby="detailTitle"><div class="detail-hero"><img id="detailCover" src="" alt=""><span class="detail-hero-label" id="detailCategory"></span></div><div class="detail-topbar"><button class="detail-back" id="detailBack">← Kembali ke halaman sebelumnya</button><span>HIMATIKA / DETAIL ACARA</span></div><div class="detail-wrap"><div class="detail-heading"><div><span class="tag" id="detailEyebrow">INFORMASI ACARA</span><h1 id="detailTitle"></h1><p class="detail-subtitle" id="detailSubtitle"></p></div><span class="detail-status" id="detailStatus"></span></div><div class="detail-grid"><div class="detail-main"><section class="detail-section"><h2>Tentang acara</h2><p id="detailDescription"></p></section><section class="detail-section"><h2>Tujuan kegiatan</h2><ul id="detailObjectives"></ul></section><section class="detail-section"><h2>Rangkaian acara</h2><div class="detail-highlights" id="detailHighlights"></div></section><section class="detail-section"><h2>Dokumentasi</h2><div class="detail-documentation" id="detailDocumentation"></div><p id="detailDocumentationEmpty">Dokumentasi kegiatan akan ditampilkan di sini.</p></section></div><aside class="detail-facts"><span class="detail-facts-kicker">RINGKASAN KEGIATAN</span><h2>Informasi acara</h2><div class="detail-fact"><small>TANGGAL</small><p id="detailDate"></p></div><div class="detail-fact"><small>WAKTU</small><p id="detailTime"></p></div><div class="detail-fact"><small>LOKASI</small><p id="detailLocation"></p></div><div class="detail-fact"><small>PESERTA</small><p id="detailParticipants"></p></div><div class="detail-fact"><small>PENDAFTARAN</small><p id="detailRegistration"></p></div><div class="detail-fact"><small>KONTAK</small><p id="detailContact"></p></div></aside></div></div></section>
+<script>
+const programs=[
+ {id:'01',name:'ABSOLUTE',sub:'Ability Skill and Learning Math Competition',tag:'KOMPETISI',img:'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=85',desc:'Ruang bagi pelajar untuk mengasah kemampuan, kreativitas, dan kecintaan terhadap matematika melalui kompetisi yang menantang.'},
+ {id:'02',name:'HIMATIKA Mengabdi',sub:'Pengabdian kepada Masyarakat Bersama HIMATIKA',tag:'PENGABDIAN',img:'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1000&q=85',desc:'Sebagai wujud pemenuhan Tri Dharma Perguruan Tinggi, khususnya pada aspek pengabdian kepada masyarakat.'},
+ {id:'03',name:'TEOREMA',sub:'Ta’aruf Edukasi Orientasi Jurusan Pendidikan Matematika',tag:'KADERISASI',img:'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1000&q=85',desc:'Bentuk pembinaan mahasiswa baru untuk menumbuhkan kesadaran spiritual, intelektual, dan kekeluargaan.'},
+ {id:'04',name:'STUKOM',sub:'Studi Komparatif',tag:'PENGEMBANGAN',img:'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85',desc:'Kunjungan dan forum diskusi untuk bertukar gagasan, memperluas wawasan, serta membangun relasi ant organisasi.'},
+ {id:'05',name:'GAMMA FEST 2026',sub:'Generation of Mathematics Education Festival',tag:'FESTIVAL',img:'https://images.unsplash.com/photo-1503428593586-e225b3a5c6a4?auto=format&fit=crop&w=1000&q=85',desc:'Festival Pendidikan Matematika yang menghadirkan ruang kolaborasi, kompetisi, seminar, dan apresiasi.'}
+];
+const eventDetails={
+ '05':{
+  id:'gamma-fest-2026',title:'GAMMA FEST 2026',subtitle:'Generation of Mathematics Education Festival',category:'Festival',status:'upcoming',
+  cover:programs[4].img,
+  description:'GAMMA FEST 2026 merupakan rangkaian festival yang diselenggarakan oleh HIMATIKA sebagai ruang kolaborasi, kompetisi, seminar, dan apresiasi dalam lingkungan Pendidikan Matematika.',
+  objectives:['Menjadi ruang pengembangan potensi dan kreativitas peserta.','Mendorong kolaborasi serta apresiasi dalam bidang Pendidikan Matematika.'],
+  date:'Informasi tanggal akan diumumkan.',time:'Informasi waktu akan diumumkan.',location:'Informasi lokasi akan diumumkan.',
+  participants:'Informasi peserta akan diumumkan.',
+  highlights:['Kompetisi','Seminar','Festival'],registrationUrl:'',contact:'Hubungi HIMATIKA UIN SGD Bandung melalui kanal resmi.',documentation:[]
+ }
+};
+const programsEl=document.getElementById('programs'),eventEl=document.getElementById('eventList');
+let lastFocusedElement=null,currentProgram=null,previousScrollY=0;
+function openModal(p){
+ currentProgram=p;lastFocusedElement=document.activeElement;
+ document.getElementById('modalImage').src=p.img;document.getElementById('modalImage').alt=`Dokumentasi ${p.name}`;
+ document.getElementById('modalTag').textContent=`PROGRAM // ${p.id} — ${p.tag}`;
+ document.getElementById('modalTitle').textContent=p.name;document.getElementById('modalDesc').textContent=p.desc;
+ document.getElementById('modalBg').classList.add('show');document.getElementById('closeModal').focus();
+}
+function closeModal(restoreFocus=true){
+ document.getElementById('modalBg').classList.remove('show');
+ if(restoreFocus&&lastFocusedElement)lastFocusedElement.focus();
+}
+function showEventDetail(p){
+ const d=eventDetails[p.id]||{
+  id:p.id,title:p.name,subtitle:p.sub,category:p.tag,status:'archive',cover:p.img,
+  description:p.desc,objectives:['Informasi tujuan kegiatan akan dilengkapi oleh pengelola.'],
+  date:'Informasi belum tersedia.',time:'Informasi belum tersedia.',location:'Informasi belum tersedia.',
+  participants:'Informasi belum tersedia.',highlights:[p.tag],registrationUrl:'',contact:'Hubungi HIMATIKA melalui kanal resmi.',documentation:[]
+ };
+ closeModal(false);previousScrollY=window.scrollY;
+ const set=(id,value)=>document.getElementById(id).textContent=value||'Informasi belum tersedia.';
+ document.getElementById('detailCover').src=d.cover||p.img;document.getElementById('detailCover').alt=`Sampul ${d.title}`;
+ set('detailCategory',`ACARA // ${d.category}`);set('detailEyebrow',`HIMATIKA / ${d.category}`);
+ set('detailTitle',d.title);set('detailSubtitle',d.subtitle);set('detailStatus',d.status==='upcoming'?'MENDATANG':d.status==='ongoing'?'BERLANGSUNG':'ARSIP');
+ set('detailDescription',d.description);set('detailDate',d.date);set('detailTime',d.time);set('detailLocation',d.location);set('detailParticipants',d.participants);set('detailContact',d.contact);
+ const objectives=document.getElementById('detailObjectives');objectives.replaceChildren();
+ (d.objectives||[]).forEach(item=>{const li=document.createElement('li');li.textContent=item;objectives.append(li)});
+ const highlights=document.getElementById('detailHighlights');highlights.replaceChildren();
+ (d.highlights||[]).forEach(item=>{const span=document.createElement('span');span.textContent=item;highlights.append(span)});
+ const docs=document.getElementById('detailDocumentation');docs.replaceChildren();
+ (d.documentation||[]).forEach(src=>{const img=document.createElement('img');img.src=src;img.alt=`Dokumentasi ${d.title}`;docs.append(img)});
+ document.getElementById('detailDocumentationEmpty').hidden=(d.documentation||[]).length>0;
+ const reg=document.getElementById('detailRegistration');
+ if(d.registrationUrl){reg.innerHTML='';const a=document.createElement('a');a.href=d.registrationUrl;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Buka pendaftaran';reg.append(a)}
+ else reg.textContent='Informasi pendaftaran akan diumumkan.';
+ const page=document.getElementById('eventDetailPage');page.classList.add('show');page.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';page.scrollTop=0;document.getElementById('detailBack').focus();
+}
+function closeEventDetail(){
+ const page=document.getElementById('eventDetailPage');page.classList.remove('show');page.setAttribute('aria-hidden','true');document.body.style.overflow='';
+ window.scrollTo(0,previousScrollY);if(lastFocusedElement)lastFocusedElement.focus();
+}
+document.getElementById('modalMore').addEventListener('click',()=>{if(currentProgram)showEventDetail(currentProgram)});
+document.getElementById('closeModal').addEventListener('click',()=>closeModal());
+document.getElementById('modalBg').addEventListener('click',e=>{if(e.target.id==='modalBg')closeModal()});
+document.getElementById('detailBack').addEventListener('click',closeEventDetail);
+document.addEventListener('keydown',e=>{
+ const modal=document.getElementById('modalBg');
+ if(modal.classList.contains('show')){
+  if(e.key==='Escape')closeModal();
+  if(e.key==='Tab'){const f=[...modal.querySelectorAll('button,[href],input,textarea,[tabindex]:not([tabindex="-1"])')].filter(el=>!el.disabled),first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+ }else if(document.getElementById('eventDetailPage').classList.contains('show')&&e.key==='Escape')closeEventDetail();
+});
+programs.forEach(p=>{
+ const card=document.createElement('article');card.className='program';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label',`Lihat detail ${p.name}`);
+ card.innerHTML=`<div class="program-img"><img loading="lazy" decoding="async" src="${p.img}" alt=""><span class="index">PROG // ${p.id}</span></div><div class="program-body"><span class="tag">${p.tag}</span><h3>${p.name}</h3><p>${p.sub}</p><span class="detail-link">Lihat detail</span></div>`;
+ card.addEventListener('click',()=>openModal(p));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openModal(p)}});
+ programsEl.append(card);
+ const row=document.createElement('button');row.className='event-row';row.innerHTML=`<span class="event-no">${p.id}</span><span class="event-name"><b>${p.name}</b><small>${p.sub}</small></span><span class="event-tag">${p.tag}</span><span>↗</span>`;row.addEventListener('click',()=>openModal(p));eventEl.append(row);
+});
+
+// Kartu UKB/bidang: deskripsi dapat dilengkapi setelah informasi resmi tiap unit tersedia.
+const ukbItems=[
+ {code:'01',name:'PO',mark:'PO'}, {code:'02',name:'PPM',mark:'PPM'}, {code:'03',name:'PI',mark:'PI'},
+ {code:'04',name:'PKEAK',mark:'PKEAK'}, {code:'05',name:'PAO',mark:'PAO'}, {code:'06',name:'PS',mark:'PS'},
+ {code:'07',name:'KP',mark:'KP'}, {code:'08',name:'PM',mark:'PM'}, {code:'09',name:'PKW',mark:'PKW'}
+];
+const ukbGrid=document.getElementById('ukbGrid');
+ukbItems.forEach(item=>{const card=document.createElement('article');card.className='ukb-card';card.dataset.mark=item.mark;card.innerHTML=`<small>UKB // ${item.code}</small><h3>UKB ${item.name}</h3><p>Profil, ruang kegiatan, dan informasi unit akan ditampilkan setelah data resmi tersedia.</p><a href="#kontak">Kenali lebih dekat&nbsp; ⟶</a>`;ukbGrid.append(card)});
+
+// Katalog eksplorasi: kategori dan pencarian mengikuti pola katalog Warung HIMATIKA.
+const explorations=[
+ {id:'01',category:'Kabinet',date:'04 JAN 2026',title:'Aftermovie Kabinet Escalogia',image:'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80'},
+ {id:'02',category:'Perpustakaan',date:'JAN — DES 2025',title:'MatLib — Matematika Library',image:'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80'},
+ {id:'03',category:'Podcast',date:'15 DES 2025',title:'PSE — Berbincang Tentang Self Improvement',image:'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80'},
+ {id:'04',category:'Diskusi',date:'25 MEI 2025',title:'Kenakalan Remaja dan Militer',image:'https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=800&q=80'}
+];
+let activeExploreCategory='Semua';
+const exploreGrid=document.getElementById('explorations'),exploreFilters=document.getElementById('exploreFilters'),exploreSearch=document.getElementById('exploreSearch');
+const exploreCategories=['Semua',...new Set(explorations.map(item=>item.category))];
+exploreCategories.forEach(category=>{
+ const button=document.createElement('button');button.type='button';button.className='filter-chip'+(category==='Semua'?' active':'');button.textContent=category;button.setAttribute('aria-pressed',category==='Semua');
+ button.addEventListener('click',()=>{activeExploreCategory=category;exploreFilters.querySelectorAll('button').forEach(b=>{const active=b.textContent===category;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});renderExplorations()});
+ exploreFilters.append(button);
+});
+function renderExplorations(){
+ const query=exploreSearch.value.trim().toLowerCase();
+ const filtered=explorations.filter(item=>(activeExploreCategory==='Semua'||item.category===activeExploreCategory)&&`${item.title} ${item.category}`.toLowerCase().includes(query)).slice(0,8);
+ exploreGrid.replaceChildren();document.getElementById('exploreCount').textContent=`Menampilkan ${filtered.length} dari maksimal 8 konten`;
+ if(!filtered.length){const empty=document.createElement('p');empty.className='explore-empty';empty.textContent='Konten tidak ditemukan. Coba kata kunci atau kategori lain.';exploreGrid.append(empty);return}
+ filtered.forEach(item=>{
+  const card=document.createElement('a');card.className='explore-card';card.href='#kontak';card.innerHTML=`<div class="explore-img"><img loading="lazy" decoding="async" src="${item.image}" alt=""><b>${item.id}</b></div><div class="meta"><span>${item.category.toUpperCase()}</span><time>${item.date}</time></div><h3>${item.title}</h3><span class="text-link">Jelajahi konten</span>`;
+  exploreGrid.append(card);
+ });
+}
+exploreSearch.addEventListener('input',renderExplorations);renderExplorations();
+const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('nav');menuBtn.addEventListener('click',()=>{const opened=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',opened);menuBtn.textContent=opened?'✕ TUTUP':'☰ MENU';menuBtn.setAttribute('aria-label',opened?'Tutup navigasi':'Buka navigasi')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰ MENU';menuBtn.setAttribute('aria-label','Buka navigasi')}));
+document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formStatus').textContent='Terima kasih! Formulir berhasil divalidasi. Hubungkan form ke backend agar pesan dapat diterima dan disimpan.';e.target.reset()});
+</script>
+</body>
+</html>

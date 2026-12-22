@@ -1,4 +1,5 @@
 import React from "react"
+import { IKImage } from "imagekitio-react" // Import ImageKit
 
 const EventCard = ({ event, onClick }) => {
   return (
@@ -15,12 +16,16 @@ const EventCard = ({ event, onClick }) => {
       "
     >
       {/* Gambar */}
-      <div className="relative h-48 overflow-hidden">
-        <img
-          src={event.images[0]}
+      <div className="relative h-48 overflow-hidden bg-gray-100">
+        {event.coverUrl ? <img src={event.coverUrl} loading="lazy" alt={event.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" /> : event.images?.[0] ? <IKImage
+          path={event.images?.[0]}
+          transformation={[{ width: 1500, height: 900, crop: "at_max" }]}
+          lqip={{ active: true, quality: 20 }}
+          loading="lazy"
           alt={event.title}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
+        /> : <div role="img" aria-label={`Belum ada gambar untuk ${event.title}`} className="h-full w-full bg-gray-200" />}
+        
         {/* Overlay gradient tipis */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60"></div>
         
@@ -40,7 +45,7 @@ const EventCard = ({ event, onClick }) => {
           </p>
         )}
         
-        <p className="text-gray-600 text-sm line-clamp-3 mb-4 flex-1">
+        <p className="text-gray-600 text-sm line-clamp-2 mb-4 flex-1">
           {event.description}
         </p>
 

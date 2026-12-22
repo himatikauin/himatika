@@ -1,21 +1,21 @@
 import React from "react"
 
-export const InstagramIcon = props => (
-  <i className="fa-brands fa-instagram"></i>
+export const InstagramIcon = ({ className = "" }) => (
+  <i aria-hidden="true" className={`fa-brands fa-instagram ${className}`.trim()}></i>
 )
 
-export const YoutubeIcon = props => (
-  <i className="fa-brands fa-youtube"></i>
+export const YoutubeIcon = ({ className = "" }) => (
+  <i aria-hidden="true" className={`fa-brands fa-youtube ${className}`.trim()}></i>
 )
 
-export const TiktokIcon = props => (
-  <i className="fa-brands fa-tiktok"></i>
+export const TiktokIcon = ({ className = "" }) => (
+  <i aria-hidden="true" className={`fa-brands fa-tiktok ${className}`.trim()}></i>
 )
-export const WhatsUp = props =>(
-  <i className="fa-brands fa-whatsapp"></i>
+export const WhatsUp = ({ className = "" }) =>(
+  <i aria-hidden="true" className={`fa-brands fa-whatsapp ${className}`.trim()}></i>
 )
-export const Building = props =>(
-  <i className="fa-regular fa-building"></i>
+export const Building = ({ className = "" }) =>(
+  <i aria-hidden="true" className={`fa-regular fa-building ${className}`.trim()}></i>
 )
 
 export const MenuIcon = props => (

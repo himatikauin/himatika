@@ -1,0 +1,7 @@
+.admin{font-size:15px;color:var(--color-text-primary);background:var(--color-bg-base)}
+.admin>header{position:sticky;top:0;z-index:20;background:var(--color-bg-surface)}
+.admin nav a{padding:8px 12px;border:1.5px solid transparent;font-weight:600}.admin nav a:hover{background:var(--color-accent-soft)}.admin nav a[aria-current=page]{background:var(--color-primary-deep);color:#fff}
+.admin h1,.admin h2,.admin h3{letter-spacing:-.03em;line-height:1.15}.admin h1{font-size:40px}.admin h2{font-size:30px}.admin h3{font-size:22px}
+.admin label{font-weight:600;line-height:1.6}.admin :is(input:not([type=checkbox],[type=radio]),select,textarea){min-height:44px;min-width:0;padding:10px 12px;border:1.5px solid var(--color-primary-deep);background:var(--color-bg-surface);font-weight:400}
+.admin button{min-height:40px;font-weight:600;transition:transform .15s}.admin button:hover:not(:disabled){transform:translate(2px,2px)}
+.admin :is(.text-xs,.text-sm){font-size:13px}.admin table{width:100%}.admin :is(td,th){padding:10px;text-align:left;border-bottom:1px solid var(--color-border-subtle)}

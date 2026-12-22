@@ -1,0 +1,72 @@
+/* HIMATIKA UIN SUNAN GUNUNG DJATI BANDUNG — DESIGN TOKENS
+   Master Design System (Academic-Editorial Brutalism)
+   Single source of truth sesuai Visual Guidelines HIMATIKA.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  /* 1. BRAND & IDENTITY COLORS */
+  --color-primary: #8C0F15;        /* Secondary Red - Aksen utama, tombol aksi, sorotan angka */
+  --color-primary-hover: #730B10;  /* Hover state merah gelap */
+  --color-primary-deep: #4A070A;   /* Deep Maroon - Heading utama, garis struktur, hard shadow */
+  --color-primary-soft: #FDF2F2;   /* Tint merah lembut untuk latar hover ringan */
+
+  /* Vibrant Accent - penanda & dekorasi. Hemat: satu titik fokus per layar.
+     KONTRAS: di atas maroon #4A070A = 5.03:1 (teks/ikon boleh).
+              di atas krem/surface/muted = 2.7-3.1:1 (JANGAN untuk teks atau garis tipis).
+              teks di atas blok aksen WAJIB --color-primary-deep atau --color-text-primary;
+              putih hanya 3.15:1 (tidak lolos). */
+  --color-accent: #D9782B;
+
+  /* 2. SURFACE & PAPER NEUTRALS */
+  --color-bg-base: #F9F5EE;        /* Warm Cream Paper - Kanvas utama website */
+  --color-bg-surface: #FFFDF8;     /* Off-white kertas - Permukaan kartu, form, & modal */
+  --color-bg-muted: #F2ECE1;       /* Latar kontainer media, bento stats, & arsip */
+
+  /* 3. TYPOGRAPHY & TEXT HIERARCHY */
+  --color-text-primary: #1F1918;   /* Teks konten utama */
+  --color-text-secondary: #4A423E; /* Paragraf deskripsi & sub-judul */
+  --color-text-muted: #786E68;     /* Metadata, tanggal, & keterangan indeks */
+  --color-text-inverse: #FFFFFF;   /* Teks wajib di atas latar maroon/merah */
+
+  /* 4. BORDERS & BRUTALIST ELEVATION */
+  --color-border-subtle: #D6CBB9;
+  --border-brutal: 2px solid var(--color-primary-deep);
+  --border-brutal-thin: 1.5px solid var(--color-primary-deep);
+  --shadow-brutal-sm: 4px 4px 0px var(--color-primary-deep);
+  --shadow-brutal-md: 6px 6px 0px var(--color-primary-deep);
+  --shadow-brutal-lg: 8px 8px 0px var(--color-primary);
+
+  /* 5. SEMANTIC / STATUS BADGES (Untuk Proker, Status Pendaftaran, & Sub-modul Danus) */
+  --color-status-active-bg: #E8F7EE;
+  --color-status-active-text: #15803D;
+  --color-status-upcoming-bg: #FEF3C7;
+  --color-status-upcoming-text: #92400E;
+  --color-status-archive-bg: #F2ECE1;
+  --color-status-archive-text: #4A070A;
+
+  /* 6. TYPOGRAPHY SYSTEM */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  --tracking-display: -0.05em;
+  --tracking-tight-brand: -0.08em;
+  --tracking-wide-label: 0.12em;
+
+  /* 7. SHAPE, GRID & SPACING */
+  --radius-sharp: 0px;
+  --radius-pill: 9999px;
+  --container-width: 1240px;
+  --page-gutter: 32px;
+  --section-space: 96px;
+  --header-height: 78px;
+  --transition-tactile: 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-gutter: 18px;
+    --section-space: 64px;
+    --header-height: 68px;
+  }
+}

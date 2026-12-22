@@ -1,3 +1,4 @@
+/* global tailwind */
 tailwind.config = {
   theme: {
     extend: {
@@ -10,7 +11,7 @@ tailwind.config = {
     },
     fontFamily: {
         title: ['Kanit', 'sans-serif'],
-        body: ['Lora', 'serif'],
+        body: ['Poppins', 'sans-serif'],
         alt: ['Poppins', 'sans-serif']
       }
     }
