@@ -30,7 +30,23 @@
 .photo-caption{position:absolute;top:0;left:0;background:var(--color-primary-deep);color:white;padding:8px 13px;font-size:12px;letter-spacing:.08em}
 .home-profile .stats-grid{border-top:0;box-shadow:var(--shadow-brutal-sm)}
 .intro-grid{margin-top:48px}
-.intro-grid h2,.section-heading h2{letter-spacing:var(--tracking-display)}
+/* Consistent editorial heading typography */
+.home-profile .intro-grid > h2,
+.home-profile .intro-grid > div > h2 {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(48px, 5.5vw, 76px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  color: var(--color-primary-deep);
+  margin: 0;
+}
+
+.home-profile .intro-grid h2 i {
+  font-style: italic;
+  font-weight: 500;
+}
 .section-heading{align-items:end}
 .section-heading>p,.intro-grid p{font-size:16px;line-height:1.75}
 .card-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
