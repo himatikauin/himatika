@@ -57,15 +57,16 @@
   --radius-sharp: 0px;
   --radius-pill: 9999px;
   --container-width: 1240px;
-  --page-gutter: 32px;
+  --page-gutter: clamp(24px, 2.3vw, 44px);
   --section-space: 96px;
   --header-height: 78px;
   --transition-tactile: 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 
+
 @media (max-width: 640px) {
   :root {
-    --page-gutter: 18px;
+    --page-gutter: clamp(18px, 2.3vw, 44px);
     --section-space: 64px;
     --header-height: 68px;
   }
