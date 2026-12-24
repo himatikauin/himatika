@@ -28,20 +28,59 @@ function Image({src,alt='',className=''}) {
   const [failed,setFailed]=useState(false)
   const isHero=className.split(' ').includes('hero-image')
   const isMember=className.split(' ').includes('department-member-photo')
-  const width=isHero?2560:isMember?600:1200
+  const width=isHero?2560:isMember?600:className.split(' ').includes('department-group-image')?1080:1200
   const url=src?.includes('ik.imagekit.io')?`${src}${src.includes('?')?'&':'?'}tr=w-${width},q-90,f-auto`:src
   return src&&!failed?<img className={className} src={url} alt={alt} loading={isHero?'eager':'lazy'} fetchPriority={isHero?'high':'auto'} onError={()=>setFailed(true)}/>:<div className={`image-placeholder ${className}`} aria-label={alt||'Ilustrasi simbol matematika'}><span>Σ</span><span>π</span><span>∞</span></div>
 }
-function EventCard({event,index}) {
+function EventCard({event,index,onOpen}) {
   const upcoming=Boolean(event.eventDate)&&event.eventDate>=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta'}).format(new Date());
-  return <Link className="editorial-card clickable-card" to={`/acara/${event.slug}`}>
+  return <button type="button" className="editorial-card clickable-card event-summary-card" onClick={()=>onOpen(event)}>
     <div className="card-image-button"><Image src={event.coverUrl} alt={`Dokumentasi ${event.title}`}/></div>
     <div className="card-content"><p className="eyebrow">PROG // {String(index+1).padStart(2,'0')} <span className="tag">{event.category||'Acara'}</span></p>
     <span className={`badge ${upcoming?'upcoming':'archive'}`}>{upcoming?'MENDATANG':'ARSIP'}</span>
-    <h3>{event.title}</h3><p>{event.theme||event.description}</p><span className="text-action">Lihat ringkasan</span></div>
-  </Link>
+    {event.logoUrl&&<Image src={event.logoUrl} alt={`Logo ${event.title}`} className="identity-logo event-card-logo"/>}<h3>{event.title}</h3><p>{event.theme||event.description}</p><span className="text-action">Lihat ringkasan</span></div>
+  </button>
 }
-function EventDialog({event,onClose}){useEffect(()=>{const old=document.body.style.overflow;document.body.style.overflow='hidden';const key=e=>e.key==='Escape'&&onClose();window.addEventListener('keydown',key);return()=>{document.body.style.overflow=old;window.removeEventListener('keydown',key)}},[onClose]);return <div className="dialog-backdrop" onMouseDown={e=>e.target===e.currentTarget&&onClose()}><section role="dialog" aria-modal="true" aria-labelledby="dialog-title" className="dialog"><button className="dialog-close" aria-label="Tutup dialog" onClick={onClose}>×</button><Image src={event.coverUrl} alt={`Poster ${event.title}`} className="dialog-image"/><div className="dialog-copy"><Eyebrow n="ACARA">{event.category||'HIMATIKA'}</Eyebrow><h2 id="dialog-title">{event.title}</h2>{event.theme&&<p>{event.theme}</p>}<p>{event.dateLabel||event.eventDate||'Tanggal akan diumumkan'}{event.location?` · ${event.location}`:''}</p><p>{event.description}</p><div className="actions">{canRegister(event)&&<a className="button" target="_blank" rel="noopener noreferrer" href={event.registrationUrl}>Daftar sebagai Peserta</a>}{canVolunteer(event)&&<a className="button" target="_blank" rel="noopener noreferrer" href={event.volunteerUrl}>Daftar Volunteer / Panitia</a>}<Link className="text-action" to={`/acara/${event.slug}`}>Lihat selengkapnya</Link></div></div></section></div>}
+function EventDialog({event,onClose}) {
+  useEffect(()=>{
+    const old=document.body.style.overflow; document.body.style.overflow='hidden';
+    const previous=document.activeElement;
+    const dialog=document.getElementById('event-summary-dialog');
+    const close=dialog?.querySelector('.dialog-close'); close?.focus();
+    const key=e=>{
+      if(e.key==='Escape'){e.preventDefault();onClose();}
+      if(e.key==='Tab'&&dialog){
+        const items=[...dialog.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]')];
+        const first=items[0],last=items[items.length-1];
+        if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}
+        else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
+      }
+    };
+    window.addEventListener('keydown',key);
+    return()=>{document.body.style.overflow=old;window.removeEventListener('keydown',key);previous?.focus?.();};
+  },[onClose]);
+  return <div className="dialog-backdrop" onMouseDown={e=>e.target===e.currentTarget&&onClose()}>
+    <section id="event-summary-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" className="dialog event-summary-dialog">
+      <button type="button" className="dialog-close" aria-label="Tutup ringkasan acara" onClick={onClose}>×</button>
+      <Image src={event.coverUrl} alt={`Dokumentasi ${event.title}`} className="dialog-image"/>
+      <div className="dialog-copy">
+        <Eyebrow n="ACARA">{event.category||'HIMATIKA'}</Eyebrow>
+        <div className="event-summary-heading">
+          {event.logoUrl&&<Image src={event.logoUrl} alt={`Logo ${event.title}`} className="identity-logo event-detail-logo"/>}
+          <h2 id="dialog-title">{event.title}</h2>
+        </div>
+        <div className="event-summary-theme">{event.theme&&<p>{event.theme}</p>}</div>
+        <p className="event-summary-date">{event.dateLabel||event.eventDate||'Tanggal akan diumumkan'}{event.location?` · ${event.location}`:''}</p>
+        <div className="event-summary-description" tabIndex={0} aria-label="Deskripsi acara"><p>{event.description||'Deskripsi acara belum tersedia.'}</p></div>
+        <div className="actions event-summary-actions">
+          {canRegister(event)&&<a className="button" target="_blank" rel="noopener noreferrer" href={event.registrationUrl}>Daftar sebagai Peserta</a>}
+          {canVolunteer(event)&&<a className="button" target="_blank" rel="noopener noreferrer" href={event.volunteerUrl}>Daftar Volunteer / Panitia</a>}
+          <Link className="text-action" to={`/acara/${event.slug}`} onClick={onClose}>Lihat selengkapnya</Link>
+        </div>
+      </div>
+    </section>
+  </div>
+}
 function Home({data,onEvent}){
  const s=data.settings, stats=data.homeStats||[];
  return <>
@@ -78,6 +117,7 @@ function ProfilePage({data}){const s=data.settings,p=buildProfile(data.departmen
 function DeptCard({department,index}) {
   return <Link className="dept-card clickable-card" to={`/profil/bidang/${department.slug}`}>
     <div className="dept-symbol">{department.thumbnailUrl||department.photoUrl?<Image src={department.thumbnailUrl||department.photoUrl} alt={`Foto grup ${department.name}`}/>:department.logoUrl?<Image src={department.logoUrl} alt={`Logo ${department.name}`}/>:<span>Σ</span>}</div>
+    {department.logoUrl&&<Image src={department.logoUrl} alt={`Logo ${department.name}`} className="identity-logo department-card-logo"/>}
     <p className="eyebrow">{department.kind==='dph'?'DPH':'BIDANG'} // {String(index).padStart(2,'0')}</p>
     <h3>{department.name}</h3><p>{department.description||'Profil bidang belum ditambahkan.'}</p>
     <span>{department.members.length} pengurus</span><span className="text-action">Kenali bidang</span>
@@ -91,23 +131,37 @@ function DepartmentPage({data}) {
   return <>
     <PageIntro n={dept.kind==='dph'?'DPH':'BIDANG'} title={<>{dept.name} <i>HIMATIKA.</i></>} text={dept.description}/>
     <section className="container section department-profile">
-      {dept.photoUrl&&<figure className="department-group-photo"><Image key={dept.photoUrl} src={dept.photoUrl} alt={`Foto grup ${dept.name}`}/><figcaption>Foto grup · {dept.name}</figcaption></figure>}
-      <div className="profile-columns department-info">
-        <div><p className="eyebrow">Tugas dan Wewenang Bidang</p>{dept.responsibilities.length?<ul>{dept.responsibilities.map((x,i)=><li key={i}>{x}</li>)}</ul>:<Empty>Informasi tanggung jawab belum tersedia.</Empty>}</div>
-        <div><Eyebrow n="PENGURUS">{data.settings.cabinetPeriod||'PERIODE AKTIF'}</Eyebrow><h2>Pengurus <i>bidang.</i></h2>
-          {dept.members.length?<div className="department-members">{dept.members.map(x=><article className="department-member" key={x.id}>
-            {x.photoUrl?<Image key={x.photoUrl} src={x.photoUrl} alt={`Foto ${x.name}`} className="department-member-photo"/>:<div className="department-member-initial" aria-hidden="true">{x.name?.trim().charAt(0)||'Σ'}</div>}
-            <div><h3>{x.name}</h3><p>{x.position||'Pengurus'}</p></div>
-          </article>)}</div>:<Empty>Daftar pengurus belum tersedia.</Empty>}
+      <div className={`department-layout${dept.photoUrl ? "" : " department-layout--no-photo"}`}>
+        {dept.photoUrl&&<figure className="department-group-photo"><Image key={dept.photoUrl} src={dept.photoUrl} alt={`Foto grup ${dept.name}`} className="department-group-image"/><figcaption>Foto grup · {dept.name}</figcaption></figure>}
+        <div className="department-side">
+          <section className="department-members-section">
+            <div className="department-members-heading">
+              {dept.logoUrl&&<Image src={dept.logoUrl} alt={`Logo ${dept.name}`} className="identity-logo department-detail-logo"/>}
+              <div>
+                <Eyebrow n="Pengurus bidang">{data.settings.cabinetPeriod||'PERIODE AKTIF'}</Eyebrow>
+                <h2>Pengurus <i>bidang.</i></h2>
+              </div>
+            </div>
+            {dept.members.length?<div className="department-members">{dept.members.map(x=><article className="department-member" key={x.id}>
+              {x.photoUrl?<Image key={x.photoUrl} src={x.photoUrl} alt={`Foto ${x.name}`} className="department-member-photo"/>:<div className="department-member-initial" aria-hidden="true">{x.name?.trim().charAt(0)||'Σ'}</div>}
+              <div><h3>{x.name}</h3><p>{x.position||'Pengurus'}</p></div>
+            </article>)}</div>:<Empty>Daftar pengurus belum tersedia.</Empty>}
+          </section>
         </div>
       </div>
-      <Eyebrow n="PROGRAM KERJA">PROGRAM // {dept.programs.length}</Eyebrow>
-      {dept.programs.length?dept.programs.map((x,i)=><details className="program-detail" key={x.id}><summary><span>{String(i+1).padStart(2,'0')} / {x.title}</span><b>{x.status==='done'?'Terlaksana':x.status==='ongoing'?'Berjalan':'Direncanakan'}</b></summary><p>{x.description}</p>{x.achievement&&<p><b>Ketercapaian:</b> {x.achievement}</p>}{x.gallery?.map(url=><Image key={url} src={url} alt={`Dokumentasi ${x.title}`} className="program-image"/>)}{x.eventId&&<Link className="text-action" to="/acara">Lihat acara terkait</Link>}</details>):<Empty>Program kerja belum tersedia.</Empty>}
+      <section className="department-responsibilities">
+        <p className="eyebrow">Tugas dan Wewenang Bidang</p>
+        {dept.responsibilities.length?<ul>{dept.responsibilities.map((x,i)=><li key={i}>{x}</li>)}</ul>:<Empty>Informasi tanggung jawab belum tersedia.</Empty>}
+      </section>
+      <section className="department-programs">
+        <Eyebrow n="PROGRAM KERJA">PROGRAM // {dept.programs.length}</Eyebrow>
+        {dept.programs.length?dept.programs.map((x,i)=><details className="program-detail" key={x.id}><summary><span>{String(i+1).padStart(2,'0')} / {x.title}</span><b>{x.status==='done'?'Terlaksana':x.status==='ongoing'?'Berjalan':'Direncanakan'}</b></summary><p>{x.description}</p>{x.achievement&&<p><b>Ketercapaian:</b> {x.achievement}</p>}{x.gallery?.map(url=><Image key={url} src={url} alt={`Dokumentasi ${x.title}`} className="program-image"/>)}{x.eventId&&<Link className="text-action" to="/acara">Lihat acara terkait</Link>}</details>):<Empty>Program kerja belum tersedia.</Empty>}
+      </section>
     </section>
   </>
 }
 function EventPage({data,onEvent}){const [tab,setTab]=useState('upcoming');const groups=groupEvents(data.events);const list=groups[tab];return <><PageIntro n="01" title={<>Kegiatan dalam <i>gerak.</i></>} text="Temui kami di ruang belajar, kolaborasi, dan pengabdian."/><section className="container section"><div className="chips"><button className={tab==='upcoming'?'selected':''} onClick={()=>setTab('upcoming')}>Mendatang · {groups.upcoming.length}</button><button className={tab==='documentation'?'selected':''} onClick={()=>setTab('documentation')}>Dokumentasi · {groups.documentation.length}</button></div>{list.length?<div className="card-grid">{list.map((e,i)=><EventCard key={e.id} event={e} index={i} onOpen={onEvent}/>)}</div>:<Empty>{tab==='upcoming'?'Belum ada acara mendatang.':'Dokumentasi acara belum tersedia.'}</Empty>}</section></>}
-function EventDetail({onEvent}){const {slug}=useParams();const [event,setEvent]=useState(null),[done,setDone]=useState(false);useEffect(()=>{let live=true;fetchEventBySlug(slug).then(x=>{if(live){setEvent(x);setDone(true)}});return()=>{live=false}},[slug]);if(!done)return <PageIntro n="MEMUAT" title="Memuat acara…"/>;if(!event)return <PageIntro n="404" title={<>Acara tidak <i>ditemukan.</i></>}/>;const g=Boolean(event.eventDate)&&event.eventDate>=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta'}).format(new Date());return <article className="container detail-page"><Link className="text-action" to="/acara">← Kembali ke acara</Link><Image src={event.coverUrl} alt={`Poster ${event.title}`} className="detail-cover"/><Eyebrow n={g?'MENDATANG':'ARSIP'}>{event.category}</Eyebrow><h1>{event.title}</h1>{event.theme&&<h2>{event.theme}</h2>}<p className="detail-meta">{event.dateLabel||event.eventDate} {event.eventTime&&`· ${event.eventTime}`} {event.location&&`· ${event.location}`}</p><p className="detail-description">{event.description}</p><div className="actions">{canRegister(event)&&<a className="button" href={event.registrationUrl} target="_blank" rel="noopener noreferrer">Daftar sebagai Peserta</a>}{canVolunteer(event)&&<a className="button" href={event.volunteerUrl} target="_blank" rel="noopener noreferrer">Daftar sebagai Volunteer / Panitia</a>}<button className="text-action" onClick={()=>onEvent(event)}>Ringkasan acara</button></div>{event.objectives?.length>0&&<DetailList title="Tujuan" items={event.objectives}/ >}{event.participants&&<DetailText title="Peserta" text={event.participants}/ >}{event.highlights?.length>0&&<DetailList title="Sorotan" items={event.highlights}/ >}{event.contact&&<DetailText title="Kontak" text={event.contact}/ >}{(event.gallery||[]).length>0&&<div className="gallery">{event.gallery.map(x=><Image key={x} src={x} alt={`Dokumentasi ${event.title}`}/>)}</div>}{event.aftermovieUrl&&<a className="text-action" href={event.aftermovieUrl} target="_blank" rel="noopener noreferrer">Tonton aftermovie</a>}</article>}
+function EventDetail({onEvent}){const {slug}=useParams();const [event,setEvent]=useState(null),[done,setDone]=useState(false);useEffect(()=>{let live=true;fetchEventBySlug(slug).then(x=>{if(live){setEvent(x);setDone(true)}});return()=>{live=false}},[slug]);if(!done)return <PageIntro n="MEMUAT" title="Memuat acara…"/>;if(!event)return <PageIntro n="404" title={<>Acara tidak <i>ditemukan.</i></>}/>;const g=Boolean(event.eventDate)&&event.eventDate>=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta'}).format(new Date());return <article className="container detail-page"><Link className="text-action" to="/acara">← Kembali ke acara</Link><Image src={event.coverUrl} alt={`Poster ${event.title}`} className="detail-cover"/><Eyebrow n={g?'MENDATANG':'ARSIP'}>{event.category}</Eyebrow><div className="event-title-row">{event.logoUrl&&<Image src={event.logoUrl} alt={`Logo ${event.title}`} className="identity-logo event-detail-logo"/>}<h1>{event.title}</h1></div>{event.theme&&<h2>{event.theme}</h2>}<p className="detail-meta">{event.dateLabel||event.eventDate} {event.eventTime&&`· ${event.eventTime}`} {event.location&&`· ${event.location}`}</p><p className="detail-description">{event.description}</p><div className="actions">{canRegister(event)&&<a className="button" href={event.registrationUrl} target="_blank" rel="noopener noreferrer">Daftar sebagai Peserta</a>}{canVolunteer(event)&&<a className="button" href={event.volunteerUrl} target="_blank" rel="noopener noreferrer">Daftar sebagai Volunteer / Panitia</a>}<button className="text-action" onClick={()=>onEvent(event)}>Ringkasan acara</button></div>{event.objectives?.length>0&&<DetailList title="Tujuan" items={event.objectives}/ >}{event.participants&&<DetailText title="Peserta" text={event.participants}/ >}{event.highlights?.length>0&&<DetailList title="Sorotan" items={event.highlights}/ >}{event.contact&&<DetailText title="Kontak" text={event.contact}/ >}{(event.gallery||[]).length>0&&<div className="gallery">{event.gallery.map(x=><Image key={x} src={x} alt={`Dokumentasi ${event.title}`}/>)}</div>}{event.aftermovieUrl&&<a className="text-action" href={event.aftermovieUrl} target="_blank" rel="noopener noreferrer">Tonton aftermovie</a>}</article>}
 function DetailList({title,items}){return <section className="detail-block"><h2>{title}</h2><ul>{items.map((x,i)=><li key={i}>{x}</li>)}</ul></section>}function DetailText({title,text}){return <section className="detail-block"><h2>{title}</h2><p>{text}</p></section>}
 function UkbPage({data}){const {kode}=useParams();const item=data.ukb.find(x=>x.code.toLowerCase()===kode.toLowerCase());if(!item)return <PageIntro n="404" title={<>Unit tidak <i>ditemukan.</i></>}/>;return <><PageIntro n={`UKB // ${item.code}`} title={<>{item.name} <i>HIMATIKA.</i></>} text={item.description}/><section className="container section"><Image src={item.coverUrl} alt={`Sampul ${item.name}`} className="detail-cover"/>{item.gallery?.length?<div className="gallery">{item.gallery.map(x=><Image key={x} src={x} alt={`Dokumentasi ${item.name}`}/>)}</div>:<Empty>Dokumentasi unit belum tersedia.</Empty>}</section></>}
 function ContactPage({settings}){const [status,setStatus]=useState(''),[busy,setBusy]=useState(false);async function send(e){e.preventDefault();setBusy(true);setStatus('');try{const key=import.meta.env.VITE_WEB3FORMS_KEY;if(!key)throw new Error('Form kontak sedang tidak tersedia. Silakan hubungi melalui media sosial.');const form=new FormData(e.currentTarget);form.append('access_key',key);form.append('subject','Pesan dari website HIMATIKA');const response=await fetch('https://api.web3forms.com/submit',{method:'POST',body:form});const result=await response.json();if(!response.ok||!result.success)throw new Error(result.message||'Pesan gagal dikirim.');e.currentTarget.reset();setStatus('Pesan berhasil dikirim. Terima kasih!')}catch(error){setStatus(error.message||'Layanan sedang mengalami kendala.')}finally{setBusy(false)}}return <><PageIntro n="01" title={<>Mari <i>terhubung.</i></>} text={settings.contactIntro}/><section className="container section contact-layout"><div><Eyebrow n="KUNJUNGI">SEKRETARIAT</Eyebrow><p>{settings.contactAddress||'Informasi alamat belum tersedia.'}</p>{settings.contactWhatsapp&&<p><a href={`https://wa.me/${settings.contactWhatsapp.replace(/\D/g,'')}`} target="_blank" rel="noopener noreferrer">WhatsApp · {settings.contactWhatsapp}</a></p>}{settings.contactEmail&&<p><a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a></p>}<SocialLinks items={settings.socials}/></div><form className="contact-form" onSubmit={send}><Eyebrow n="KIRIM PESAN">HUBUNGI KAMI</Eyebrow><label>Nama<input name="name" autoComplete="name" required/></label><label>Email<input name="email" type="email" autoComplete="email" required/></label><label>Pesan<textarea name="message" rows="5" required/></label><label className="honeypot" aria-hidden="true">Website<input name="botcheck" tabIndex="-1"/></label><button className="button" disabled={busy}>{busy?'Mengirim…':'Kirim pesan'}</button><p role="status">{status}</p></form></section>{settings.mapsEmbedUrl&&<div className="container map-frame"><iframe title="Peta lokasi HIMATIKA" src={settings.mapsEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/></div>}</>}

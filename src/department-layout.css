@@ -1,0 +1,86 @@
+/* Department detail: load after public styles. */
+.department-profile .department-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+}
+.department-profile .department-layout--no-photo { grid-template-columns: minmax(0, 1fr); }
+.department-profile .department-side { min-width: 0; display: grid; gap: 32px; }
+.department-profile .department-group-photo {
+  display: block; width: 100%; max-width: 540px; margin: 0;
+  padding: 0; overflow: hidden; border: var(--border-brutal);
+  background: var(--color-bg-muted); box-shadow: var(--shadow-brutal-md);
+}
+.department-profile .department-group-photo > .department-group-image,
+.department-profile .department-group-photo > .image-placeholder {
+  display: block; width: 100%; max-width: none; height: auto;
+  max-height: none; aspect-ratio: 3 / 4; object-fit: contain;
+  object-position: center; margin: 0;
+}
+.department-profile .department-group-photo figcaption {
+  padding: 10px 14px; border-top: var(--border-brutal);
+  background: var(--color-bg-surface); font: 600 13px var(--font-sans);
+}
+.identity-logo {
+  display: block; width: 64px; height: 64px; aspect-ratio: 1;
+  object-fit: contain; background: transparent;
+}
+.department-card-logo, .event-card-logo { margin: 12px 0; }
+.department-profile .department-detail-logo, .event-detail-logo { width: 88px; height: 88px; }
+.department-profile .department-members { display: grid; gap: 12px; }
+.department-profile .department-member { display: flex; align-items: center; gap: 16px; }
+.department-profile .department-member-photo,
+.department-profile .department-member-initial {
+  width: 90px; height: 120px; flex: 0 0 90px; aspect-ratio: 3 / 4;
+  object-fit: cover; object-position: center;
+}
+.department-profile .department-programs { margin-top: clamp(32px, 5vw, 72px); }
+.event-title-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.event-title-row h1 { margin: 0; }
+@media (max-width: 760px) {
+  .department-profile .department-layout { grid-template-columns: minmax(0, 1fr); }
+  .department-profile .department-group-photo { max-width: 420px; margin-inline: auto; }
+  .department-profile .department-detail-logo { width: 72px; height: 72px; }
+}
+@media (max-width: 480px) {
+  .department-profile .department-member-photo,
+  .department-profile .department-member-initial { width: 72px; height: 96px; flex-basis: 72px; }
+}
+
+/* Member heading and two-column member cards */
+.department-profile .department-members-heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  margin-bottom: 24px;
+}
+.department-profile .department-members-heading > div { min-width: 0; }
+.department-profile .department-members-heading .eyebrow { margin: 0 0 6px; }
+.department-profile .department-members-heading h2 { margin: 0; }
+.department-profile .department-members-heading .department-detail-logo {
+  flex: 0 0 88px;
+}
+.department-profile .department-members {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.department-profile .department-member { min-width: 0; }
+.department-profile .department-member > div { min-width: 0; overflow-wrap: anywhere; }
+.department-profile > .department-responsibilities,
+.department-profile > .department-programs {
+  width: 100%;
+  margin-top: clamp(32px, 5vw, 72px);
+}
+@media (max-width: 1100px) {
+  .department-profile .department-member-photo,
+  .department-profile .department-member-initial {
+    width: 64px; height: 85.333px; flex-basis: 64px;
+  }
+  .department-profile .department-member { gap: 10px; }
+}
+@media (max-width: 600px) {
+  .department-profile .department-members { grid-template-columns: minmax(0, 1fr); }
+  .department-profile .department-members-heading .department-detail-logo {
+    width: 64px; height: 64px; flex-basis: 64px;
+  }
+}

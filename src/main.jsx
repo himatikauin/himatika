@@ -6,6 +6,8 @@ import './design.token.css'
 import './refinement.css'
 import './public-editorial.css'
 import './public-layout-fixes.css'
+import './department-layout.css'
+import './event-summary.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(
