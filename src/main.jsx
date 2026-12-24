@@ -5,6 +5,7 @@ import './index.css'
 import './design.token.css'
 import './refinement.css'
 import './public-editorial.css'
+import './public-layout-fixes.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(

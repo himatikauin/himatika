@@ -19,6 +19,7 @@ export function mapDepartment(row) {
     responsibilities: row.responsibilities || [],
     logoUrl: row.logo_url || '',
     photoUrl: row.photo_url || '',
+    thumbnailUrl: row.thumbnail_url || '',
     sortOrder: row.sort_order,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -118,14 +119,15 @@ export async function saveDepartment(input) {
     responsibilities: (input.responsibilities || []).map(text).filter(Boolean),
     logo_url: cleanUrl(input.logoUrl, 'URL logo bidang'),
     photo_url: cleanUrl(input.photoUrl, 'URL foto grup bidang'),
+    thumbnail_url: cleanUrl(input.thumbnailUrl, 'URL thumbnail bidang'),
   }
   const sort = cleanSortOrder(input.sortOrder)
 
   if (input.id) {
-    const old = await runDatabaseOperation(sb.from('departments').select('logo_url, photo_url').eq('id', input.id).maybeSingle(), { operation: 'select-before-update', table: 'departments' })
+    const old = await runDatabaseOperation(sb.from('departments').select('logo_url, photo_url, thumbnail_url').eq('id', input.id).maybeSingle(), { operation: 'select-before-update', table: 'departments' })
     if (sort !== undefined) row.sort_order = sort
     const saved = await runDatabaseOperation(sb.from('departments').update(row).eq('id', input.id).select().single(), { operation: 'update', table: 'departments' })
-    if (old) await cleanupUnused([old.logo_url, old.photo_url], [row.logo_url, row.photo_url])
+    if (old) await cleanupUnused([old.logo_url, old.photo_url, old.thumbnail_url], [row.logo_url, row.photo_url, row.thumbnail_url])
     return mapDepartment(saved)
   }
   row.sort_order = sort !== undefined ? sort : await nextSortOrder('departments', 'last')
@@ -136,10 +138,10 @@ export async function saveDepartment(input) {
 // department_id mereka menjadi kosong. File logo, foto grup, dan dokumentasi program ikut dibersihkan.
 export async function removeDepartment(id) {
   const sb = client()
-  const old = await runDatabaseOperation(sb.from('departments').select('logo_url, photo_url').eq('id', id).maybeSingle(), { operation: 'select-before-delete', table: 'departments' })
+  const old = await runDatabaseOperation(sb.from('departments').select('logo_url, photo_url, thumbnail_url').eq('id', id).maybeSingle(), { operation: 'select-before-delete', table: 'departments' })
   const progs = await runDatabaseOperation(sb.from('programs').select('gallery_urls').eq('department_id', id), { operation: 'select-related-before-delete', table: 'programs' }) || []
   await runDatabaseOperation(sb.from('departments').delete().eq('id', id).select('id').single(), { operation: 'delete', table: 'departments' })
-  const files = [old?.logo_url, old?.photo_url, ...progs.flatMap(p => p.gallery_urls || [])]
+  const files = [old?.logo_url, old?.photo_url, old?.thumbnail_url, ...progs.flatMap(p => p.gallery_urls || [])]
   await cleanupUnused(files, [])
 }
 

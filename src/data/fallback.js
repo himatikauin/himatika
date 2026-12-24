@@ -29,6 +29,7 @@ export const fallbackSettings = {
   "heroDescription": "HIMATIKA UIN Sunan Gunung Djati Bandung adalah wadah bagi mahasiswa Pendidikan Matematika untuk belajar, berkarya, dan mengabdi sejak 1999.",
   "heroCtaLabel": "Lihat Kegiatan Kami",
   "heroImageUrl": imageKitUrl("/assets/other/mainHero.webp"),
+  "profileImageUrl": "",
   "aboutText": "Sejak berdiri pada 2 Desember 1999, HIMATIKA UIN Sunan Gunung Djati Bandung menjadi ruang tumbuh bagi mahasiswa Pendidikan Matematika tempat untuk mengasah akademik, menumbuhkan kreativitas, dan berkontribusi bagi masyarakat melalui semangat Tridarma Perguruan Tinggi.",
   "vision": "“Mewujudkan HIMATIKA yang Unggul, Optimal, serta Transformatif melalui kinerja yang Efisien dan Bersinergi.”",
   "missions": [

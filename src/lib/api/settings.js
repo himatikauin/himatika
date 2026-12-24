@@ -25,6 +25,7 @@ export function mapSettings(row) {
     heroDescription: row.hero_description || '',
     heroCtaLabel: row.hero_cta_label || '',
     heroImageUrl: row.hero_image_url || '',
+    profileImageUrl: row.profile_image_url || '',
     aboutText: row.about_text || '',
     vision: row.vision || '',
     missions: row.missions || [],
@@ -39,7 +40,7 @@ export function mapSettings(row) {
   }
 }
 
-const IMAGE_FIELDS = ['hero_image_url', 'cabinet_logo_url', 'logo_url', 'favicon_url', 'org_chart_url']
+const IMAGE_FIELDS = ['profile_image_url', 'hero_image_url', 'cabinet_logo_url', 'logo_url', 'favicon_url', 'org_chart_url']
 
 export async function selectSettings() {
   const row = unwrap(await client().from('site_settings').select('*').eq('id', 1).maybeSingle())
@@ -89,6 +90,7 @@ export async function saveSettings(input) {
     hero_description: text(input.heroDescription),
     hero_cta_label: text(input.heroCtaLabel),
     hero_image_url: cleanUrl(input.heroImageUrl, 'URL gambar hero'),
+    profile_image_url: cleanUrl(input.profileImageUrl, 'URL foto Tentang Kami'),
     about_text: text(input.aboutText),
     vision: text(input.vision),
     missions: (input.missions || []).map(text).filter(Boolean),

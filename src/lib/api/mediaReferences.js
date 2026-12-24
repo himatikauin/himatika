@@ -4,7 +4,7 @@ const SOURCES = [
   { key: 'events', label: 'Acara', scalar: ['cover_url', 'logo_url'], arrays: ['gallery_urls'] },
   { key: 'explores', label: 'Eksplorasi', scalar: ['thumbnail_url'] },
   { key: 'ukb', label: 'UKB', scalar: ['cover_url'], arrays: ['gallery_urls'] },
-  { key: 'departments', label: 'Bidang', scalar: ['logo_url', 'photo_url'] },
+  { key: 'departments', label: 'Bidang', scalar: ['logo_url', 'photo_url', 'thumbnail_url'] },
   { key: 'members', label: 'Pengurus', scalar: ['photo_url'] },
   { key: 'programs', label: 'Program kerja', arrays: ['gallery_urls'] },
 ]
@@ -39,7 +39,7 @@ export const MEDIA_REFERENCE_QUERIES = [
   ['events', 'events', 'cover_url, logo_url, gallery_urls'],
   ['explores', 'explores', 'thumbnail_url'],
   ['ukb', 'ukb', 'cover_url, gallery_urls'],
-  ['departments', 'departments', 'logo_url, photo_url'],
+  ['departments', 'departments', 'logo_url, photo_url, thumbnail_url'],
   ['members', 'org_members', 'photo_url'],
   ['programs', 'programs', 'gallery_urls'],
 ]
