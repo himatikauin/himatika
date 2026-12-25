@@ -3,7 +3,7 @@ import { Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-r
 import { getAdminSession, getCurrentRole, onAdminAuthChange, signInAdmin, signOutAdmin } from '../lib/auth'
 import { isSupabaseConfigured } from '../lib/supabase'
 import { fetchDashboardStats } from '../lib/api/dashboard'
-import { getMediaAssetReferences, listMediaAssets, removeMediaAsset, uploadImage, UPLOAD_FOLDERS } from '../lib/api/shared'
+import { getMediaAssetReferences, listMediaAssets, removeMediaAsset, uploadImage, syncImageKit, UPLOAD_FOLDERS } from '../lib/api/shared'
 import { MediaField, MediaListField } from './MediaPicker'
 import { fetchAdminEvents, saveEvent, removeEvent } from '../lib/api/events'
 import { fetchAdminExplores, saveExplore, removeExplore } from '../lib/api/explores'
@@ -104,6 +104,12 @@ function MediaLibrary() {
     } catch (cause) { setAssets([]); setError(cause.message) }
   }, [folder])
   useEffect(() => { refresh() }, [refresh])
+  async function sync() {
+    setBusy(true); setError(''); setNotice('')
+    try { const added = await syncImageKit(); await refresh(); setNotice(`Sinkronisasi selesai: ${added} gambar ditambahkan.`) }
+    catch (cause) { setError(cause.message) }
+    finally { setBusy(false) }
+  }
   async function upload(event) {
     event.preventDefault(); if (!file) return
     const form = event.currentTarget
@@ -125,6 +131,7 @@ function MediaLibrary() {
   return <><h1 className="text-4xl font-bold">Pustaka Media</h1><p className="mt-2">Unggah PNG, JPG, atau WebP maksimal 5 MB. Berkas dikirim ke ImageKit; metadata dicatat di Supabase.</p>
     {error && <Message error>{error}</Message>}{notice && <Message>{notice}</Message>}
     {referenceError && <Message error>Pemakaian media belum dapat diverifikasi. Penghapusan dinonaktifkan.</Message>}
+    <button type="button" disabled={busy} onClick={sync} className="mt-4 border-2 border-[#4A070A] bg-white p-3 font-bold disabled:opacity-50">{busy ? 'Memproses…' : 'Sinkronkan ImageKit'}</button>
     <form onSubmit={upload} className="my-6 grid gap-3 border-2 border-[#4A070A] bg-white p-4 md:grid-cols-[1fr_2fr_auto] md:items-end">
       <label className="grid gap-1">Kategori<select value={folder} onChange={e => setFolder(e.target.value)} className="border-2 p-3"><option value="">Pilih kategori upload</option>{UPLOAD_FOLDERS.map(item => <option key={item} value={item}>{item}</option>)}</select></label>
       <label className="grid gap-1">File gambar<input type="file" accept="image/png,image/jpeg,image/webp" required onChange={e => setFile(e.target.files?.[0] || null)} className="border-2 p-2" /></label>
@@ -135,7 +142,7 @@ function MediaLibrary() {
     {!error && assets.length === 0 && <p>Belum ada media tercatat pada kategori ini.</p>}
     <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{assets.map(asset => <article key={asset.id} className="border-2 border-[#4A070A] bg-white">
       <a href={asset.url} target="_blank" rel="noreferrer"><img src={`${asset.url}${asset.url.includes('?') ? '&' : '?'}tr=w-400`} alt={asset.file_path || 'Preview media'} loading="lazy" className="aspect-video w-full border-b-2 object-contain" /></a>
-      <div className="grid gap-2 p-3"><strong className="break-all">{asset.file_path || asset.file_id}</strong><span>{asset.folder || 'tanpa kategori'} · {new Date(asset.created_at).toLocaleDateString('id-ID')}</span>{(references?.[asset.url] || []).length > 0 && <span>Dipakai oleh: {references[asset.url].join(', ')}</span>}<a href={asset.url} target="_blank" rel="noreferrer" className="underline">Buka file</a><button disabled={busy || !references || (references[asset.url] || []).length > 0} onClick={() => remove(asset)} className="border-2 border-red-900 p-2 text-red-900 disabled:opacity-50">{(references?.[asset.url] || []).length ? 'Gambar sedang digunakan' : 'Hapus file'}</button></div>
+      <div className="grid gap-2 p-3"><strong className="break-all">{asset.file_path || asset.file_id}</strong><span>{asset.folder || 'tanpa kategori'} · {new Date(asset.created_at).toLocaleDateString('id-ID')}</span>{(references?.[asset.url] || []).length > 0 && <span>Dipakai oleh: {references[asset.url].join(', ')}</span>}<a href={asset.url} target="_blank" rel="noreferrer" className="underline">Buka file</a><button disabled={busy || !references || (references[asset.url] || []).length > 0 || !asset.file_path?.startsWith('/uploads/')} onClick={() => remove(asset)} className="border-2 border-red-900 p-2 text-red-900 disabled:opacity-50">{(references?.[asset.url] || []).length ? 'Gambar sedang digunakan' : asset.file_path?.startsWith('/uploads/') ? 'Hapus file' : 'Aset website (dilindungi)'}</button></div>
     </article>)}</section>
   </>
 }

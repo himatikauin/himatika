@@ -21,9 +21,11 @@ Deno.serve(req =>
       return {
         isStaff: data === true,
         async getDeleteStatus(fileId) {
-          const assetResult = await sb.from('media_assets').select('url').eq('file_id', fileId).maybeSingle()
+          const assetResult = await sb.from('media_assets').select('url, file_path').eq('file_id', fileId).maybeSingle()
           if (assetResult.error) throw assetResult.error
           if (!assetResult.data) return 'missing'
+          // Hanya file hasil upload panel admin yang boleh dihapus. Aset lain bisa tertulis langsung di kode website.
+          if (!String(assetResult.data.file_path).startsWith('/uploads/')) return 'referenced'
 
           const checks = await Promise.all([
             sb.from('site_settings').select('hero_image_url, cabinet_logo_url, logo_url, favicon_url, org_chart_url'),

@@ -72,7 +72,7 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
   const authorization = req.headers.get('Authorization') || ''
   if (!authorization) return json({ error: 'Belum login.' }, 401, origin)
 
-  let body: { action?: string; fileId?: string }
+  let body: { action?: string; fileId?: string; skip?: number }
   try {
     body = await req.json()
   } catch {
@@ -119,6 +119,17 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
       return json({ deleted: true }, 200, origin)
     }
     return json({ error: `ImageKit menolak penghapusan (status ${res.status}).` }, 502, origin)
+  }
+
+  if (body.action === 'list') {
+    const skip = Math.max(0, Math.floor(Number(body.skip) || 0))
+    const f = deps.fetchFn ?? fetch
+    const res = await f(`${API_BASE}/files?type=file&fileType=image&limit=100&skip=${skip}`, {
+      headers: { Authorization: 'Basic ' + btoa(deps.privateKey + ':') },
+    })
+    if (!res.ok) return json({ error: `ImageKit menolak permintaan daftar (status ${res.status}).` }, 502, origin)
+    const rows = await res.json() as { fileId: string; url: string; filePath: string }[]
+    return json({ files: rows.map(({ fileId, url, filePath }) => ({ fileId, url, filePath })), hasMore: rows.length === 100 }, 200, origin)
   }
 
   return json({ error: 'Aksi tidak dikenal.' }, 400, origin)

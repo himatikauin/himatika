@@ -130,6 +130,27 @@ export async function removeMediaFiles(urls) {
   for (const row of rows) await callImageFunction({ action: 'delete', fileId: row.file_id })
 }
 
+// Catat semua gambar yang sudah ada di ImageKit ke tabel media_assets. Mengembalikan jumlah yang ditambahkan.
+export async function syncImageKit() {
+  const known = new Set((await listMediaAssets()).flatMap(a => [a.file_id, a.url]))
+  let added = 0
+  for (let skip = 0; ; skip += 100) {
+    const { files, hasMore } = await callImageFunction({ action: 'list', skip })
+    const rows = files
+      .filter(f => !known.has(f.fileId) && !known.has(f.url))
+      .map(f => {
+        const parts = f.filePath.split('/').slice(0, -1)
+        const folder = parts.find(p => UPLOAD_FOLDERS.includes(p)) || (parts.includes('brand') ? 'site' : '')
+        return { file_id: f.fileId, url: f.url, file_path: f.filePath, folder }
+      })
+    if (rows.length) {
+      unwrap(await client().from('media_assets').upsert(rows, { onConflict: 'file_id', ignoreDuplicates: true }), { operation: 'insert', table: 'media_assets' })
+      added += rows.length
+    }
+    if (!hasMore) return added
+  }
+}
+
 export async function listMediaAssets(folder = '') {
   let query = client().from('media_assets').select('id, file_id, url, file_path, folder, created_at').order('created_at', { ascending: false })
   if (folder) query = query.eq('folder', folder)
