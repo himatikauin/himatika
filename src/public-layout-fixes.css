@@ -93,3 +93,17 @@
 @media (max-width: 640px) {
   .profile-columns { gap: 32px; }
 }
+
+/* Public layout: centered content and breathing room. */
+:root { --gutter: clamp(1em, 5vw, 4.5em); }
+.page-intro.container { padding: 2em 1em; }
+.page-intro, .section.container, .detail-page { box-sizing: border-box; }
+.home-profile-button { display: inline-flex; margin-top: 16px; }
+.event-thumbnail { position: relative; overflow: hidden; isolation: isolate; }
+.event-thumbnail::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(225deg, hsl(0deg 0% 0% / 40%), transparent); }
+.event-thumbnail .event-thumbnail-logo { position: absolute; top: 12px; right: 12px; z-index: 1; width: 56px; height: 56px; object-fit: contain; padding: 4px; }
+.event-summary-card .card-content { display: flex; flex-direction: column; align-items: flex-start; }
+.event-summary-card .card-content .text-action { margin-top: auto; align-self: flex-end; }
+@media (max-width: 640px) {
+  .event-thumbnail .event-thumbnail-logo { width: 44px; height: 44px; top: 8px; right: 8px; }
+}

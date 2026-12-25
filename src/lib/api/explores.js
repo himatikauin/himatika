@@ -66,27 +66,36 @@ export async function removeExplore(id) {
 // ---------- Filter kategori (Eksplorasi) ----------
 // Kategori diturunkan dari kolom `tag`. Pencocokan tidak membedakan huruf besar/kecil,
 // jadi "Artikel" dan "artikel" dihitung sebagai satu kategori.
-const tagKey = tag => text(tag).toLowerCase()
+// Satu tag di database dapat berisi beberapa kategori dipisahkan koma.
+// Tetap kompatibel dengan data lama tanpa migrasi database.
+export function splitExploreTags(value) {
+  const unique = new Map()
+  for (const part of text(value).split(',')) {
+    const label = part.trim()
+    if (label && !unique.has(label.toLowerCase())) unique.set(label.toLowerCase(), label)
+  }
+  return [...unique.values()]
+}
 
-// Daftar kategori untuk chip filter: [{ key, label, count }], terbanyak lebih dulu.
 export function exploreCategories(explores) {
   const map = new Map()
   for (const item of explores) {
-    const key = tagKey(item.tag)
-    if (!key) continue
-    const entry = map.get(key)
-    if (entry) entry.count += 1
-    else map.set(key, { key, label: text(item.tag), count: 1 })
+    for (const label of splitExploreTags(item.tag)) {
+      const key = label.toLowerCase()
+      const entry = map.get(key)
+      if (entry) entry.count += 1
+      else map.set(key, { key, label, count: 1 })
+    }
   }
   return [...map.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'id'))
 }
 
-// Menyaring daftar eksplorasi. category 'all' = semua; query mencari pada judul dan tag.
 export function filterExplores(explores, { category = 'all', query = '' } = {}) {
   const q = text(query).toLowerCase()
   return explores.filter(item => {
-    const matchCategory = category === 'all' || tagKey(item.tag) === category
-    const matchQuery = !q || item.title.toLowerCase().includes(q) || tagKey(item.tag).includes(q)
+    const tags = splitExploreTags(item.tag).map(tag => tag.toLowerCase())
+    const matchCategory = category === 'all' || tags.includes(category.toLowerCase())
+    const matchQuery = !q || (item.title || '').toLowerCase().includes(q) || tags.some(tag => tag.includes(q))
     return matchCategory && matchQuery
   })
 }

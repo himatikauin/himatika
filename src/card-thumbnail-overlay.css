@@ -1,0 +1,46 @@
+/* Shared thumbnail layers: image (0), gradient (1), logo (2). */
+.card-thumbnail {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.card-thumbnail > .card-thumbnail-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.card-thumbnail > .card-thumbnail-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(225deg, hsl(0deg 0% 0% / 55%) 0%, hsl(0deg 0% 0% / 15%) 28%, transparent 58%);
+}
+.card-thumbnail > .event-thumbnail-logo,
+.card-thumbnail > .department-thumbnail-logo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  padding: 4px;
+  box-sizing: border-box;
+  /* background: var(--color-bg-surface); */
+  margin: 0;
+}
+.dept-symbol > .department-logo-fallback {
+  object-fit: contain;
+}
+@media (max-width: 640px) {
+  .card-thumbnail > .event-thumbnail-logo,
+  .card-thumbnail > .department-thumbnail-logo {
+    width: 44px;
+    height: 44px;
+  }
+}
