@@ -87,7 +87,7 @@ function Home({data,onEvent}){
  <section className="hero" id="home">
    <Image src={s.heroImageUrl||"https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=2200&q=90"} alt="Kegiatan mahasiswa" className="hero-image"/>
    <div className="container hero-copy"><Eyebrow n="HIMPUNAN MAHASISWA">PENDIDIKAN MATEMATIKA · EST. 1999</Eyebrow>
-   <h1>{s.heroHeadline||'Lebih dari Sekadar Angka,'} <i>{s.heroSubheadline||'Kami adalah Keluarga.'}</i></h1>
+   <h1>{s.heroHeadline||'Lebih dari Sekadar Angka,'} <p><i>{s.heroSubheadline||'Kami adalah Keluarga.'}</i></p></h1>
    <p>{s.heroDescription||s.aboutText||'Ruang mahasiswa Pendidikan Matematika untuk belajar, berkarya, dan mengabdi.'}</p>
    <div className="hero-actions"><Link className="button button-light" to="/acara">Lihat Kegiatan Kami</Link><Link className="button hero-secondary" to="/profil">Kenali HIMATIKA</Link></div></div>
    <div className="hero-index"><span>HIMATIKA / BANDUNG</span><span>SCROLL TO EXPLORE ↓</span></div>

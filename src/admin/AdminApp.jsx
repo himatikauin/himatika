@@ -134,7 +134,7 @@ function MediaLibrary() {
     <label className="mb-5 inline-grid gap-1">Filter kategori<select value={folder} onChange={e => setFolder(e.target.value)} className="border-2 bg-white p-2"><option value="">Semua kategori</option>{UPLOAD_FOLDERS.map(item => <option key={item}>{item}</option>)}</select></label>
     {!error && assets.length === 0 && <p>Belum ada media tercatat pada kategori ini.</p>}
     <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{assets.map(asset => <article key={asset.id} className="border-2 border-[#4A070A] bg-white">
-      <a href={asset.url} target="_blank" rel="noreferrer"><img src={asset.url} alt={asset.file_path || 'Preview media'} loading="lazy" className="aspect-video w-full border-b-2 object-contain" /></a>
+      <a href={asset.url} target="_blank" rel="noreferrer"><img src={`${asset.url}${asset.url.includes('?') ? '&' : '?'}tr=w-400`} alt={asset.file_path || 'Preview media'} loading="lazy" className="aspect-video w-full border-b-2 object-contain" /></a>
       <div className="grid gap-2 p-3"><strong className="break-all">{asset.file_path || asset.file_id}</strong><span>{asset.folder || 'tanpa kategori'} · {new Date(asset.created_at).toLocaleDateString('id-ID')}</span>{(references?.[asset.url] || []).length > 0 && <span>Dipakai oleh: {references[asset.url].join(', ')}</span>}<a href={asset.url} target="_blank" rel="noreferrer" className="underline">Buka file</a><button disabled={busy || !references || (references[asset.url] || []).length > 0} onClick={() => remove(asset)} className="border-2 border-red-900 p-2 text-red-900 disabled:opacity-50">{(references?.[asset.url] || []).length ? 'Gambar sedang digunakan' : 'Hapus file'}</button></div>
     </article>)}</section>
   </>

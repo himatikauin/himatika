@@ -124,7 +124,7 @@ export function MediaPickerDialog({ open, initialFolder = '', onClose, onSelect 
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {visibleAssets.map(asset => (
               <article key={asset.id || asset.file_id} className="grid content-start gap-2 border-2 border-[#4A070A] bg-white p-2">
-                <img src={asset.url} alt="" loading="lazy" className="aspect-video w-full border border-[#4A070A] object-contain" />
+                <img src={`${asset.url}${asset.url.includes('?') ? '&' : '?'}tr=w-400`} alt="" loading="lazy" className="aspect-video w-full border border-[#4A070A] object-contain" />
                 <strong className="break-all">{mediaAssetName(asset)}</strong>
                 <span className="text-sm">{asset.folder || 'tanpa folder'}</span>
                 <button type="button" className={ACTION} onClick={() => onSelect(asset)}>Pilih gambar ini</button>

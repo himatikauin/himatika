@@ -174,12 +174,30 @@ export async function cleanupUnused(oldUrls, newUrls) {
   }
 }
 
+// Perkecil gambar di browser sebelum dikirim: sisi terpanjang maks. 1920px, format WebP.
+// Jika browser tidak mendukung atau hasilnya tidak lebih kecil, file asli yang dipakai.
+async function compressImage(file, maxSide = 1920) {
+  if (typeof createImageBitmap !== 'function' || typeof document === 'undefined') return file
+  try {
+    const bitmap = await createImageBitmap(file)
+    const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height))
+    const canvas = document.createElement('canvas')
+    canvas.width = Math.round(bitmap.width * scale)
+    canvas.height = Math.round(bitmap.height * scale)
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+    bitmap.close()
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', 0.82))
+    return blob && blob.type === 'image/webp' && blob.size < file.size ? blob : file
+  } catch {
+    return file
+  }
+}
+
 // Upload satu gambar. folder: lihat UPLOAD_FOLDERS. Mengembalikan { url, path, fileId }.
 export async function uploadImage(file, folder) {
   if (!UPLOAD_FOLDERS.includes(folder)) throw new Error('Folder upload tidak valid.')
   if (!file || typeof file !== 'object') throw new Error('File gambar tidak ditemukan.')
-  const ext = IMAGE_TYPES[file.type]
-  if (!ext) throw new Error('Format gambar harus PNG, JPG, atau WebP.')
+  if (!IMAGE_TYPES[file.type]) throw new Error('Format gambar harus PNG, JPG, atau WebP.')
   if (file.size > MAX_IMAGE_BYTES) throw new Error('Ukuran gambar maksimal 5 MB.')
 
   const sb = client()
@@ -188,8 +206,11 @@ export async function uploadImage(file, folder) {
     throw new Error('Izin unggah dari server tidak lengkap.')
   }
 
+  const image = await compressImage(file)
+  const ext = IMAGE_TYPES[image.type]
+
   const form = new FormData()
-  form.append('file', file)
+  form.append('file', image)
   form.append('fileName', `${crypto.randomUUID()}.${ext}`)
   form.append('folder', `${UPLOAD_ROOT}/${folder}`)
   form.append('useUniqueFileName', 'true')
