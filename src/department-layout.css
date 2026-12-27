@@ -84,3 +84,26 @@
     width: 64px; height: 64px; flex-basis: 64px;
   }
 }
+
+/* Format teks dari panel admin */
+.rich-text p { margin: 0 0 0.75em; }
+.rich-text ul, .rich-text ol { margin: 0 0 0.75em; padding-left: 1.4em; text-align: left; }
+.rich-text ul { list-style: disc; }
+.rich-text ol { list-style: decimal; }
+.rich-text > :last-child { margin-bottom: 0; }
+
+/* Logo kabinet di halaman Profil */
+.cabinet-identity { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+.cabinet-logo { width: 96px; height: 96px; flex: 0 0 96px; object-fit: contain; }
+.cabinet-identity > div { min-width: 0; }
+
+/* HP dan tablet: logo bidang berada di dalam foto grup */
+.department-profile .department-group-photo { position: relative; }
+.department-profile .department-group-photo > .department-photo-logo { display: none; }
+@media (max-width: 1024px) {
+  .department-profile .department-group-photo > .department-photo-logo {
+    display: block; position: absolute; top: 8px; right: 8px; z-index: 1;
+    width: 56px; height: 56px; object-fit: contain;
+  }
+  .department-profile .department-layout:not(.department-layout--no-photo) .department-members-heading .department-detail-logo { display: none; }
+}

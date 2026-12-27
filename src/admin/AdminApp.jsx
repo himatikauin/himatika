@@ -1,3 +1,4 @@
+import RichTextarea from './RichTextarea'
 import { useCallback, useEffect, useState } from 'react'
 import { Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { getAdminSession, getCurrentRole, onAdminAuthChange, signInAdmin, signOutAdmin } from '../lib/auth'
@@ -191,14 +192,15 @@ function CrudModule({ name, load, save, remove, fields, labelField = 'title', ch
       const update = value => setForm(current => ({ ...current, [key]: value }))
       const isWide = ['area', 'array', 'image', 'imageList'].includes(type)
       let control
-      if (type === 'area' || type === 'array') control = <textarea rows={type === 'array' ? 3 : 5} value={form[key] ?? ''} onChange={event => update(event.target.value)} className="border-2 p-2" />
+      if (type === 'area') control = <RichTextarea value={form[key] ?? ''} onChange={update} />
+      else if (type === 'array') control = <textarea rows={type === 'array' ? 3 : 5} value={form[key] ?? ''} onChange={event => update(event.target.value)} className="border-2 p-2" />
       else if (type === 'image') control = <MediaField label="" value={form[key] || ''} folder={options} onChange={update} />
       else if (type === 'imageList') control = <MediaListField label="" value={form[key] || ''} folder={options} onChange={update} />
       else if (type === 'select') control = <select value={form[key] ?? options[0]} onChange={event => update(event.target.value)} className="border-2 p-2">{options.map(option => <option key={option} value={option}>{option}</option>)}</select>
       else if (type === 'reference') control = <select value={form[key] ?? ''} onChange={event => update(event.target.value)} className="border-2 p-2"><option value="">{key === 'departmentId' ? 'Pilih bidang' : 'Tidak dihubungkan'}</option>{(choices[key] || []).map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select>
       else if (type === 'boolean') control = <input type="checkbox" checked={Boolean(form[key])} onChange={event => update(event.target.checked)} className="h-5 w-5" />
       else control = <input type={type === 'date' || type === 'number' || type === 'url' ? type : 'text'} value={form[key] ?? ''} onChange={event => update(event.target.value)} className="border-2 p-2" />
-      if (type === 'image' || type === 'imageList') return <div key={key} className="grid gap-1 md:col-span-2"><span>{label}</span>{control}</div>
+      if (type === 'image' || type === 'imageList' || type === 'area') return <div key={key} className="grid gap-1 md:col-span-2"><span>{label}</span>{control}</div>
       return <label key={key} className={`grid gap-1 ${isWide ? 'md:col-span-2' : ''}`}>{label}{control}</label>
     })}<div className="flex gap-3 md:col-span-2"><button disabled={busy} className="bg-[#8C0F15] px-4 py-2 font-bold text-white">Simpan</button><button type="button" onClick={() => setForm(null)} className="border-2 px-4 py-2">Batal</button></div></form>}
     <div className="mt-6 grid gap-3">{items.map(item => <article key={item.id} className="flex flex-wrap items-center justify-between gap-3 border-2 border-[#4A070A] bg-white p-4"><div><strong>{item[labelField] || item.name || item.code || '(tanpa judul)'}</strong><p className="text-sm">{item.status || item.kind || item.period || item.slug || ''}</p></div><div className="flex gap-2"><button onClick={() => edit(item)} className="border-2 px-3 py-2">Edit</button><button disabled={busy} onClick={() => erase(item)} className="border-2 border-red-900 px-3 py-2 text-red-900">Hapus</button></div></article>)}{items.length === 0 && !error && <p>Belum ada data.</p>}</div>
@@ -230,9 +232,10 @@ function SettingsEditor() {
     const wide = ['area', 'array', 'stats', 'image'].includes(type)
     let control
     if (type === 'image') control = <MediaField label="" value={settings[key] || ''} folder={folder} onChange={update} />
-    else if (type === 'area' || type === 'array' || type === 'stats') control = <textarea rows={type === 'area' ? 5 : 4} value={type === 'stats' ? (typeof settings[key] === 'string' ? settings[key] : statsToLines(settings[key])) : type === 'array' ? (Array.isArray(settings[key]) ? settings[key].join('\n') : settings[key] || '') : settings[key] || ''} onChange={event => update(event.target.value)} className="border-2 p-2" />
+    else if (type === 'area') control = <RichTextarea value={settings[key] || ''} onChange={update} />
+    else if (type === 'array' || type === 'stats') control = <textarea rows={type === 'area' ? 5 : 4} value={type === 'stats' ? (typeof settings[key] === 'string' ? settings[key] : statsToLines(settings[key])) : type === 'array' ? (Array.isArray(settings[key]) ? settings[key].join('\n') : settings[key] || '') : settings[key] || ''} onChange={event => update(event.target.value)} className="border-2 p-2" />
     else control = <input type={type || 'text'} value={settings[key] || ''} onChange={event => update(event.target.value)} className="border-2 p-2" />
-    if (type === 'image') return <div key={key} className="grid gap-1 md:col-span-2"><span>{label}</span>{control}</div>
+    if (type === 'image' || type === 'area') return <div key={key} className="grid gap-1 md:col-span-2"><span>{label}</span>{control}</div>
     return <label key={key} className={`grid gap-1 ${wide ? 'md:col-span-2' : ''}`}>{label}{control}</label>
   })}<button disabled={busy} className="bg-[#8C0F15] p-3 font-bold text-white disabled:opacity-50 md:col-span-2">{busy ? 'Menyimpan…' : 'Simpan pengaturan'}</button></form></>
 }
