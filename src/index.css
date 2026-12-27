@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Poppins:wght@100;400;500;600;700&display=swap');
 @import "tailwindcss";
 @theme {
   --color-primary: #8C0F15; --color-primary-hover: #730B10; --color-primary-deep: #4A070A; --color-accent: #D9782B;

@@ -1,3 +1,4 @@
+import CabinetSection from '../components/CabinetSection'
 import { buildProfile } from '../lib/himatikaApi'
 import PageIntro from '../components/PageIntro'
 import Eyebrow from '../components/Eyebrow'
@@ -37,21 +38,6 @@ export default function ProfilePage({ data }) {
                 <Image src={s.profileImageUrl} alt="Foto kabinet HIMATIKA" />
               </figure>
             )}
-            {(s.cabinetLogoUrl || s.cabinetDescription) && (
-              <div className="cabinet-identity">
-                {s.cabinetLogoUrl && (
-                  <Image
-                    src={s.cabinetLogoUrl}
-                    alt={`Logo kabinet ${s.cabinetName || 'HIMATIKA'}`}
-                    className="cabinet-logo"
-                  />
-                )}
-                <div>
-                  <h3>{s.cabinetName}</h3>
-                  <RichText text={s.cabinetDescription} />
-                </div>
-              </div>
-            )}
             {s.orgChartUrl && (
               <figure className="cabinet-chart">
                 <Image
@@ -73,6 +59,7 @@ export default function ProfilePage({ data }) {
           </div>
         </div>
       </section>
+      <CabinetSection settings={s} />
       <section className="section section-muted" id="bidang">
         <div className="container">
           <Eyebrow n="02">MEET THE PEOPLE</Eyebrow>

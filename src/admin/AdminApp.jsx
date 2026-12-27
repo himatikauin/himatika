@@ -1,3 +1,4 @@
+import CabinetItems from './CabinetItems'
 import '../admin.css'
 import { fallbackSettings } from '../data/fallback'
 import { SidePanel, ConfirmSave } from './Panel'
@@ -156,10 +157,10 @@ const EVENT_FIELDS = [
   ['title','Judul acara'],['slug','Slug'],['theme','Tema'],['category','Kategori'],['eventDate','Tanggal','date'],['dateLabel','Label tanggal'],['eventTime','Waktu'],['location','Lokasi'],['description','Deskripsi','area'],['objectives','Tujuan (satu per baris)','array'],['participants','Peserta'],['highlights','Sorotan (satu per baris)','array'],['contact','Kontak'],['coverUrl','Poster','image','events'],['logoUrl','Logo','image','events'],['gallery','Galeri','imageList','events'],['aftermovieUrl','URL aftermovie'],['registrationUrl','URL pendaftaran'],['registrationOpen','Pendaftaran peserta dibuka','boolean'],['volunteerUrl','URL volunteer'],['volunteerOpen','Pendaftaran volunteer dibuka','boolean'],['status','Status','select',['active','archived']],['sortOrder','Urutan','number'],
 ]
 const EXPLORE_FIELDS = [['title','Judul'],['tag','Kategori (pisahkan dengan koma, contoh: Video, Podcast)'],['thumbnailUrl','Thumbnail','image','explores'],['link','Tautan','url'],['timeLabel','Label durasi'],['publishedAt','Tanggal terbit','date'],['status','Status','select',['draft','published']],['sortOrder','Urutan','number']]
-const UKB_FIELDS = [['code','Kode'],['name','Nama'],['formerName','Nama sebelumnya'],['description','Deskripsi','area'],['coverUrl','Sampul opsional','image','ukb'],['gallery','Galeri opsional','imageList','ukb'],['sortOrder','Urutan','number']]
+const UKB_FIELDS = [['name','Nama'],['departmentId','Dikelola oleh bidang','reference'],['description','Deskripsi','area'],['coverUrl','Sampul opsional','image','ukb'],['gallery','Galeri opsional','imageList','ukb'],['sortOrder','Urutan','number']]
 const DEPARTMENT_FIELDS = [['name','Nama'],['slug','Slug'],['kind','Jenis','select',['dph','bidang']],['description','Profil','area'],['responsibilities','Tugas dan wewenang (satu per baris)','array'],['logoUrl','Logo','image','departments'],['thumbnailUrl','Thumbnail grup (landscape)','image','departments'],['photoUrl','Foto grup halaman bidang (portrait)','image','departments'],['sortOrder','Urutan','number']]
 const MEMBER_FIELDS = [['name','Nama'],['position','Jabatan'],['departmentId','Bidang','reference'],['period','Periode'],['photoUrl','Foto','image','members'],['sortOrder','Urutan','number']]
-const PROGRAM_FIELDS = [['title','Judul'],['departmentId','Bidang','reference'],['description','Deskripsi','area'],['period','Periode'],['status','Status','select',['planned','ongoing','done']],['achievement','Ketercapaian','area'],['eventId','Acara terkait (opsional)','reference'],['gallery','Galeri','imageList','programs'],['sortOrder','Urutan','number']]
+const PROGRAM_FIELDS = [['title','Judul'],['departmentId','Bidang','reference'],['description','Deskripsi','area'],['period','Periode'],['status','Status','select',['planned','ongoing','done']],['achievement','Ketercapaian','area'],['eventId','Acara terkait (opsional)','reference'],['ukbId','UKB terkait (opsional)','reference'],['gallery','Galeri','imageList','programs'],['sortOrder','Urutan','number']]
 
 function CrudModule({ name, load, save, remove, fields, labelField = 'title', choices = {} }) {
   const [items, setItems] = useState([]); const [form, setForm] = useState(null); const [initial, setInitial] = useState(''); const [confirming, setConfirming] = useState(false); const [error, setError] = useState(''); const [notice, setNotice] = useState(''); const [busy, setBusy] = useState(false)
@@ -214,10 +215,17 @@ function CrudModule({ name, load, save, remove, fields, labelField = 'title', ch
   </>
 }
 
+function UkbAdmin() {
+  const [departments, setDepartments] = useState([]); const [error, setError] = useState('')
+  useEffect(() => { fetchAdminDepartments().then(setDepartments).catch(cause => setError(cause.message)) }, [])
+  const choices = { departmentId: departments.map(d => ({ value: d.id, label: d.name })) }
+  return <>{error && <Message error>{error}</Message>}<CrudModule name="UKB" load={fetchAdminUkb} save={saveUkb} remove={removeUkb} fields={UKB_FIELDS} labelField="name" choices={choices} /></>
+}
+
 function ProfileAdmin() {
-  const [departments, setDepartments] = useState([]); const [events, setEvents] = useState([]); const [error, setError] = useState('')
-  useEffect(() => { Promise.all([fetchAdminDepartments(), fetchAdminEvents()]).then(([d, e]) => { setDepartments(d); setEvents(e) }).catch(cause => setError(cause.message)) }, [])
-  const choices = { departmentId: departments.map(d => ({ value: d.id, label: `${d.name} (${d.kind})` })), eventId: events.map(e => ({ value: e.id, label: e.title })) }
+  const [departments, setDepartments] = useState([]); const [events, setEvents] = useState([]); const [units, setUnits] = useState([]); const [error, setError] = useState('')
+  useEffect(() => { Promise.all([fetchAdminDepartments(), fetchAdminEvents(), fetchAdminUkb()]).then(([d, e, u]) => { setDepartments(d); setEvents(e); setUnits(u) }).catch(cause => setError(cause.message)) }, [])
+  const choices = { departmentId: departments.map(d => ({ value: d.id, label: `${d.name} (${d.kind})` })), eventId: events.map(e => ({ value: e.id, label: e.title })), ukbId: units.map(u => ({ value: u.id, label: u.name })) }
   return <div className="grid gap-12">{error && <Message error>{error}</Message>}<CrudModule name="Bidang" load={fetchAdminDepartments} save={saveDepartment} remove={removeDepartment} fields={DEPARTMENT_FIELDS} labelField="name" /><CrudModule name="Pengurus" load={fetchAdminMembers} save={saveMember} remove={removeMember} fields={MEMBER_FIELDS} labelField="name" choices={choices} /><CrudModule name="Program kerja" load={fetchAdminPrograms} save={saveProgram} remove={removeProgram} fields={PROGRAM_FIELDS} choices={choices} /></div>
 }
 
@@ -246,7 +254,7 @@ function SettingsEditor() {
     else control = <input type={type || 'text'} value={settings[key] || ''} onChange={event => update(event.target.value)} className="border-2 p-2" />
     if (['image', 'area', 'array'].includes(type)) return <div key={key} className="grid gap-1 md:col-span-2"><span>{label}</span>{control}</div>
     return <label key={key} className={`grid gap-1 ${wide ? 'md:col-span-2' : ''}`}>{label}{control}</label>
-  })}<LinksEditor links={settings.socials || []} onChange={socials => setSettings(current => ({ ...current, socials }))} /><button disabled={busy} className="btn-save md:col-span-2">{busy ? 'Menyimpan…' : 'Simpan pengaturan'}</button></form>{confirming && <ConfirmSave onSave={persist} onDiscard={() => { setConfirming(false); setSettings(saved); setNotice('Perubahan dibuang.') }} onCancel={() => setConfirming(false)} />}</>
+  })}{settings.cabinetPhilosophy === undefined ? <p className="md:col-span-2 font-bold">Filosofi dan sejarah kabinet belum bisa diisi: jalankan 011_himatika_cabinet_section.sql di Supabase.</p> : <><CabinetItems legend="Filosofi logo kabinet" titleLabel="Nama unsur logo" withText addLabel="+ Tambah filosofi" items={settings.cabinetPhilosophy} onChange={cabinetPhilosophy => setSettings(current => ({ ...current, cabinetPhilosophy }))} /><CabinetItems legend="Kabinet sebelumnya" titleLabel="Nama kabinet dan periode" addLabel="+ Tambah kabinet" items={settings.cabinetHistory || []} onChange={cabinetHistory => setSettings(current => ({ ...current, cabinetHistory }))} /></>}<LinksEditor links={settings.socials || []} onChange={socials => setSettings(current => ({ ...current, socials }))} /><button disabled={busy} className="btn-save md:col-span-2">{busy ? 'Menyimpan…' : 'Simpan pengaturan'}</button></form>{confirming && <ConfirmSave onSave={persist} onDiscard={() => { setConfirming(false); setSettings(saved); setNotice('Perubahan dibuang.') }} onCancel={() => setConfirming(false)} />}</>
 }
 
 export default function AdminApp() {
@@ -256,7 +264,7 @@ export default function AdminApp() {
     <Route path="/admin/media" element={<Guard><AdminLayout><MediaLibrary /></AdminLayout></Guard>} />
     <Route path="/admin/events" element={<Guard><AdminLayout><CrudModule name="Acara" load={fetchAdminEvents} save={saveEvent} remove={removeEvent} fields={EVENT_FIELDS} /></AdminLayout></Guard>} />
     <Route path="/admin/explore" element={<Guard><AdminLayout><CrudModule name="Eksplorasi" load={fetchAdminExplores} save={saveExplore} remove={removeExplore} fields={EXPLORE_FIELDS} /></AdminLayout></Guard>} />
-    <Route path="/admin/ukb" element={<Guard><AdminLayout><CrudModule name="UKB" load={fetchAdminUkb} save={saveUkb} remove={removeUkb} fields={UKB_FIELDS} labelField="name" /></AdminLayout></Guard>} />
+    <Route path="/admin/ukb" element={<Guard><AdminLayout><UkbAdmin /></AdminLayout></Guard>} />
     <Route path="/admin/profil" element={<Guard><AdminLayout><ProfileAdmin /></AdminLayout></Guard>} />
     <Route path="/admin/settings" element={<Guard adminOnly><AdminLayout><SettingsEditor /></AdminLayout></Guard>} />
     <Route path="*" element={<Navigate to="/admin" replace />} />

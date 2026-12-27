@@ -20,3 +20,49 @@ html .dept-card .dept-description { display: -webkit-box; -webkit-box-orient: ve
 .link-tree .social-links svg { width: 20px; height: 20px; flex: none; }
 
 html .card-thumbnail > .department-thumbnail-logo { background: transparent; border: 0; box-shadow: none; padding: 0; }
+
+/* Section kabinet */
+.cabinet-section { text-align: center; }
+.cabinet-section h3 { margin: 40px 0 16px; }
+.cabinet-section .cabinet-main-logo { display: block; width: min(240px, 60%); height: auto; aspect-ratio: 1; object-fit: contain; margin: 24px auto 0; }
+.philosophy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 2px; padding: 2px; background: var(--color-primary-deep); box-shadow: var(--shadow-brutal-sm); text-align: left; }
+.philosophy-grid article { display: flex; gap: 16px; align-items: flex-start; padding: 18px; background: var(--color-bg-surface); }
+.philosophy-grid article > img, .philosophy-grid article > .image-placeholder { width: 80px; height: 80px; flex: 0 0 80px; object-fit: contain; }
+.philosophy-grid article > div { min-width: 0; }
+.philosophy-grid h4 { margin: 0 0 6px; }
+.cabinet-description { max-width: 720px; margin: 32px auto 0; }
+.cabinet-history { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; margin: 0; padding: 0; list-style: none; }
+.cabinet-history li { display: grid; justify-items: center; gap: 8px; width: 120px; font-size: 13px; font-weight: 700; }
+.cabinet-history span { width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--color-primary-deep); overflow: hidden; display: grid; place-items: center; background: var(--color-bg-surface); }
+.cabinet-history span > * { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
+
+/* Halaman detail acara: jarak antar tema, info, dan deskripsi */
+.detail-page > h2 { margin: 24px 0 0; }
+html .detail-page .detail-meta { margin: 24px 0; padding: 12px 0; border-block: 2px solid var(--color-primary-deep); }
+html .detail-page .detail-description { margin: 0 0 32px; }
+.detail-page .detail-register { margin: 0 0 40px; padding-bottom: 32px; border-bottom: 2px solid var(--color-primary-deep); }
+
+/* Modal acara: deskripsi 3 baris */
+html .event-summary-dialog .event-summary-description { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; flex: none; min-height: 0; max-height: none; padding-block: 0; }
+
+/* Revisi 4 */
+.philosophy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 12px; }
+.philosophy-grid :is(h4, p, li) { font-size: 12px; }
+/* jumlah ganjil: kartu terakhir selebar dua kolom */
+.philosophy-grid article:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 640px) {
+  .philosophy-grid article { gap: 8px; padding: 10px; }
+  .philosophy-grid article > img, .philosophy-grid article > .image-placeholder { width: 44px; height: 44px; flex-basis: 44px; }
+}
+html .section.cabinet-section { padding-top: 24px; margin-top: 0; }
+
+html .ukb-card strong { font-size: 24px; line-height: 1.2; overflow-wrap: anywhere; }
+html .ukb-card .ukb-description { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 0; }
+.ukb-manager { margin: 0 0 20px; font-weight: 700; }
+.ukb-manager a { text-decoration: underline; }
+.department-ukb > div { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 32px; }
+.ukb-chip { display: inline-block; border: 2px solid var(--color-primary-deep); padding: 6px 12px; margin: 0 8px 8px 0; font-weight: 700; font-size: 14px; }
+
+:root .page-intro h1, :root .hero h1 { margin: 0.25em 0; }
+:root .hero-copy > p { font-size: 14px; font-weight: 100; }
+:root .hero-actions { margin: 1em 0; }

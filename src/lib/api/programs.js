@@ -13,6 +13,7 @@ export function mapProgram(row) {
     status: row.status,
     achievement: row.achievement || '',
     eventId: row.event_id || null,
+    ukbId: row.ukb_id || null,
     gallery: row.gallery_urls || [],
     sortOrder: row.sort_order,
     createdAt: row.created_at,
@@ -45,6 +46,7 @@ export async function saveProgram(input) {
     event_id: input.eventId ? input.eventId : null,
     gallery_urls: cleanUrlList(input.gallery, 'URL dokumentasi'),
   }
+  if (input.ukbId !== undefined) row.ukb_id = input.ukbId || null
   const sort = cleanSortOrder(input.sortOrder)
 
   if (input.id) {

@@ -113,6 +113,20 @@ export default function DepartmentPage({ data }) {
             <Empty>Informasi tugas dan wewenang belum tersedia.</Empty>
           )}
         </section>
+        {data.ukb.some((u) => u.departmentId === dept.id) && (
+          <section className="department-ukb">
+            <Eyebrow n="UKB">YANG DIKELOLA</Eyebrow>
+            <div>
+              {data.ukb
+                .filter((u) => u.departmentId === dept.id)
+                .map((u) => (
+                  <Link className="ukb-chip" key={u.id} to={`/eksplorasi/ukb/${u.code.toLowerCase()}`}>
+                    {u.name}
+                  </Link>
+                ))}
+            </div>
+          </section>
+        )}
         <section className="department-programs">
           <Eyebrow n="PROGRAM KERJA">PROGRAM // {dept.programs.length}</Eyebrow>
           {dept.programs.length ? (
@@ -145,6 +159,13 @@ export default function DepartmentPage({ data }) {
                     className="program-image"
                   />
                 ))}
+                {data.ukb
+                  .filter((u) => u.id === x.ukbId)
+                  .map((u) => (
+                    <Link className="ukb-chip" key={u.id} to={`/eksplorasi/ukb/${u.code.toLowerCase()}`}>
+                      UKB: {u.name}
+                    </Link>
+                  ))}
                 {x.eventId && (
                   <Link className="text-action" to="/acara">
                     Lihat acara terkait

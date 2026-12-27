@@ -63,7 +63,8 @@ export default function EventDetail({ onEvent }) {
         {event.location && `· ${event.location}`}
       </p>
       <RichText className="detail-description" text={event.description} />
-      <div className="actions">
+      {(canRegister(event) || canVolunteer(event)) && (
+      <div className="actions detail-register">
         {canRegister(event) && (
           <a
             className="button"
@@ -79,6 +80,9 @@ export default function EventDetail({ onEvent }) {
             Daftar sebagai Volunteer / Panitia
           </a>
         )}
+        </div>
+      )}
+      <div className="actions">
         <button className="text-action" onClick={() => onEvent(event)}>
           Ringkasan acara
         </button>

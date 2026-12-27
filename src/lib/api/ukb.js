@@ -6,6 +6,7 @@ export function mapUkb(row) {
     code: row.code,
     name: row.name || '',
     formerName: row.former_name || '',
+    departmentId: row.department_id || null,
     description: row.description || '',
     coverUrl: row.cover_url || '',
     gallery: row.gallery_urls || [],
@@ -26,16 +27,27 @@ const filesOf = row => [row.cover_url, ...(row.gallery_urls || [])]
 
 export async function saveUkb(input) {
   const sb = client()
-  const code = text(input.code).toUpperCase()
-  if (!/^[A-Z0-9]{2,10}$/.test(code)) throw new Error('Kode UKB harus 2–10 huruf/angka, mis. PO atau PPM.')
+  const name = text(input.name)
+  if (!name) throw new Error('Nama UKB wajib diisi.')
 
   const row = {
-    code,
-    name: text(input.name),
-    former_name: text(input.formerName),
+    name,
     description: text(input.description),
     cover_url: cleanUrl(input.coverUrl, 'URL sampul'),
     gallery_urls: cleanUrlList(input.gallery, 'URL dokumentasi'),
+  }
+  if (input.formerName !== undefined) row.former_name = text(input.formerName)
+  if (input.departmentId !== undefined) row.department_id = input.departmentId || null
+
+  // Kode hanya dipakai untuk alamat halaman. Data lama tetap memakai kodenya.
+  if (text(input.code)) {
+    row.code = text(input.code).toUpperCase()
+    if (!/^[A-Z0-9]{2,10}$/.test(row.code)) throw new Error('Kode UKB harus 2–10 huruf/angka, mis. PO atau PPM.')
+  } else if (!input.id) {
+    const used = new Set((await selectUkb()).map(item => item.code))
+    const base = name.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8).padEnd(2, 'X')
+    row.code = base
+    for (let n = 2; used.has(row.code); n += 1) row.code = `${base}${n}`
   }
   const sort = cleanSortOrder(input.sortOrder)
 

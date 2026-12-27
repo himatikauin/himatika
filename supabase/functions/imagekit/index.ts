@@ -28,11 +28,11 @@ Deno.serve(req =>
           if (!String(assetResult.data.file_path).startsWith('/uploads/')) return 'referenced'
 
           const checks = await Promise.all([
-            sb.from('site_settings').select('hero_image_url, cabinet_logo_url, logo_url, favicon_url, org_chart_url'),
+            sb.from('site_settings').select('*'),
             sb.from('events').select('cover_url, logo_url, gallery_urls'),
             sb.from('explores').select('thumbnail_url'),
             sb.from('ukb').select('cover_url, gallery_urls'),
-            sb.from('departments').select('logo_url, photo_url'),
+            sb.from('departments').select('*'),
             sb.from('org_members').select('photo_url'),
             sb.from('programs').select('gallery_urls'),
           ])
@@ -50,12 +50,16 @@ Deno.serve(req =>
             scalarFields.some(field => assetKey(row[field]) === key) ||
             arrayFields.some(field => Array.isArray(row[field]) && row[field].some(value => assetKey(value) === key))
           )
+          const inCabinet = (checks[0].data || []).some(row =>
+            [...(row.cabinet_philosophy || []), ...(row.cabinet_history || [])].some(item => assetKey(item?.imageUrl) === key)
+          )
           const referenced =
+            inCabinet ||
             isUsed(checks[0].data, ['hero_image_url', 'cabinet_logo_url', 'logo_url', 'favicon_url', 'org_chart_url']) ||
             isUsed(checks[1].data, ['cover_url', 'logo_url'], ['gallery_urls']) ||
             isUsed(checks[2].data, ['thumbnail_url']) ||
             isUsed(checks[3].data, ['cover_url'], ['gallery_urls']) ||
-            isUsed(checks[4].data, ['logo_url', 'photo_url']) ||
+            isUsed(checks[4].data, ['logo_url', 'photo_url', 'thumbnail_url']) ||
             isUsed(checks[5].data, ['photo_url']) ||
             isUsed(checks[6].data, [], ['gallery_urls'])
           return referenced ? 'referenced' : 'unused'

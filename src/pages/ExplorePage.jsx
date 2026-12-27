@@ -107,9 +107,8 @@ export default function ExplorePage({ data }) {
             {data.ukb.map((x, i) => (
               <Link className="ukb-card" key={x.id} to={`/eksplorasi/ukb/${x.code.toLowerCase()}`}>
                 <span className="eyebrow">UKB // {String(i + 1).padStart(2, '0')}</span>
-                <strong>{x.code}</strong>
-                <h3>{x.name}</h3>
-                <p>
+                <strong>{x.name}</strong>
+                <p className="ukb-description">
                   {plain(x.description) ||
                     'Profil dan dokumentasi unit akan ditampilkan setelah data tersedia.'}
                 </p>

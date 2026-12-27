@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import Image from './Image'
 import Eyebrow from './Eyebrow'
-import { RichText } from '../lib/richText'
+import { plain } from '../lib/richText'
 import { canRegister, canVolunteer } from '../lib/himatikaApi'
 import { Link } from 'react-router-dom'
 
@@ -73,9 +73,9 @@ export default function EventDialog({ event, onClose }) {
             {event.dateLabel || event.eventDate || 'Tanggal akan diumumkan'}
             {event.location ? ` · ${event.location}` : ''}
           </p>
-          <div className="event-summary-description" tabIndex={0} aria-label="Deskripsi acara">
-            <RichText text={event.description || 'Deskripsi acara belum tersedia.'} />
-          </div>
+          <p className="event-summary-description">
+            {plain(event.description || 'Deskripsi acara belum tersedia.')}
+          </p>
           <div className="actions event-summary-actions">
             {canRegister(event) && (
               <a

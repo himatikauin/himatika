@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useParams } from 'react-router-dom'
 import PageIntro from '../components/PageIntro'
 import Image from '../components/Image'
@@ -17,10 +18,11 @@ export default function UkbPage({ data }) {
         }
       />
     )
+  const manager = data.departments.find((d) => d.id === item.departmentId)
   return (
     <>
       <PageIntro
-        n={`UKB // ${item.code}`}
+        n="UKB"
         title={
           <>
             {item.name} <i>HIMATIKA.</i>
@@ -29,6 +31,11 @@ export default function UkbPage({ data }) {
         text={item.description}
       />
       <section className="container section">
+        {manager && (
+          <p className="ukb-manager">
+            Dikelola oleh <Link to={`/profil/bidang/${manager.slug}`}>{manager.name}</Link>
+          </p>
+        )}
         <Image src={item.coverUrl} alt={`Sampul ${item.name}`} className="detail-cover" />
         {item.gallery?.length ? (
           <div className="gallery">

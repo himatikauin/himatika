@@ -54,3 +54,7 @@
 
 /* Tombol berlatar gelap selalu berteks terang */
 .admin :is(button, a)[class*="bg-[#8C0F15]"], .admin :is(button, a)[class*="bg-[#4A070A]"], .admin .text-white { color: #fff; }
+
+.admin-item { display: grid; gap: 8px; padding-bottom: 14px; border-bottom: var(--line); }
+
+.admin-overlay { top: 0; }

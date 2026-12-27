@@ -36,6 +36,9 @@ export function mapSettings(row) {
     mapsEmbedUrl: row.maps_embed_url || '',
     socials: Array.isArray(row.socials) ? row.socials : [],
     stats: mapStats(row.stats),
+    // undefined berarti migration 011 belum dijalankan
+    cabinetPhilosophy: row.cabinet_philosophy,
+    cabinetHistory: row.cabinet_history,
     updatedAt: row.updated_at,
   }
 }
@@ -102,6 +105,11 @@ export async function saveSettings(input) {
     socials,
     stats: normalizeStats(input.stats),
   }
+  const items = list => list
+    .map(item => ({ title: text(item.title), imageUrl: cleanUrl(item.imageUrl, 'URL gambar kabinet'), text: text(item.text) }))
+    .filter(item => item.title || item.imageUrl || item.text)
+  if (input.cabinetPhilosophy) row.cabinet_philosophy = items(input.cabinetPhilosophy)
+  if (input.cabinetHistory) row.cabinet_history = items(input.cabinetHistory)
   if (!row.org_name) throw new Error('Nama organisasi wajib diisi.')
 
   const old = await runDatabaseOperation(sb.from('site_settings').select(IMAGE_FIELDS.join(', ')).eq('id', 1).maybeSingle(), { operation: 'select-before-update', table: 'site_settings' })

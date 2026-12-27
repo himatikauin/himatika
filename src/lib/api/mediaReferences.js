@@ -1,6 +1,6 @@
 // Membuat indeks pemakaian URL media dari snapshot tabel konten.
 const SOURCES = [
-  { key: 'settings', label: 'Pengaturan situs', scalar: ['hero_image_url', 'cabinet_logo_url', 'logo_url', 'favicon_url', 'org_chart_url'] },
+  { key: 'settings', label: 'Pengaturan situs', scalar: ['hero_image_url', 'cabinet_logo_url', 'logo_url', 'favicon_url', 'org_chart_url'], objects: ['cabinet_philosophy', 'cabinet_history'] },
   { key: 'events', label: 'Acara', scalar: ['cover_url', 'logo_url'], arrays: ['gallery_urls'] },
   { key: 'explores', label: 'Eksplorasi', scalar: ['thumbnail_url'] },
   { key: 'ukb', label: 'UKB', scalar: ['cover_url'], arrays: ['gallery_urls'] },
@@ -23,7 +23,8 @@ export function collectMediaReferences(urls, snapshots) {
       for (const [key, item] of usage) {
         const scalarMatch = (source.scalar || []).some(field => assetKey(row[field]) === key)
         const arrayMatch = (source.arrays || []).some(field => Array.isArray(row[field]) && row[field].some(value => assetKey(value) === key))
-        if ((scalarMatch || arrayMatch) && !item.references.includes(source.label)) item.references.push(source.label)
+        const objectMatch = (source.objects || []).some(field => Array.isArray(row[field]) && row[field].some(value => assetKey(value?.imageUrl) === key))
+        if ((scalarMatch || arrayMatch || objectMatch) && !item.references.includes(source.label)) item.references.push(source.label)
       }
     }
   }
@@ -35,7 +36,7 @@ export function getUnusedMediaUrls(urls, references) {
 }
 
 export const MEDIA_REFERENCE_QUERIES = [
-  ['settings', 'site_settings', 'hero_image_url, cabinet_logo_url, logo_url, favicon_url, org_chart_url'],
+  ['settings', 'site_settings', '*'],
   ['events', 'events', 'cover_url, logo_url, gallery_urls'],
   ['explores', 'explores', 'thumbnail_url'],
   ['ukb', 'ukb', 'cover_url, gallery_urls'],
