@@ -12,7 +12,7 @@ export default function SocialLinks({ items }) {
         )
         const Icon = match?.icon
         return (
-          <a key={s.platform || s.url} href={s.url} target="_blank" rel="noopener noreferrer">
+          <a key={`${s.url}-${s.label}`} href={s.url} target="_blank" rel="noopener noreferrer">
             {Icon && <Icon className="social-icon" />}
             {s.label || s.name || match?.name}
           </a>

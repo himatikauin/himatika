@@ -25,7 +25,7 @@ export default function EventCard({ event, index, onOpen }) {
       </div>
       <div className="card-content">
         <p className="eyebrow">
-          Kegiatan // {String(index + 1).padStart(2, '0')}{' '}
+          PROG // {String(index + 1).padStart(2, '0')}{' '}
           <span className="tag">{event.category || 'Acara'}</span>
         </p>
         <span className={`badge ${upcoming ? 'upcoming' : 'archive'}`}>

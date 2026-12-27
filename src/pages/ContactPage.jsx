@@ -43,6 +43,9 @@ export default function ContactPage({ settings }) {
         }
         text={settings.contactIntro}
       />
+      <section className="container link-tree" aria-label="Tautan HIMATIKA">
+        <SocialLinks items={settings.socials} />
+      </section>
       <section className="container section contact-layout">
         <div>
           <Eyebrow n="KUNJUNGI">SEKRETARIAT</Eyebrow>
@@ -63,7 +66,6 @@ export default function ContactPage({ settings }) {
               <a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a>
             </p>
           )}
-          <SocialLinks items={settings.socials} />
         </div>
         <form className="contact-form" onSubmit={send}>
           <Eyebrow n="KIRIM PESAN">HUBUNGI KAMI</Eyebrow>

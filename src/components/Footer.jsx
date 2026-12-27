@@ -14,7 +14,9 @@ export default function Footer({ settings }) {
         </div>
         <div>
           <p>{settings?.contactAddress || 'Himpunan Mahasiswa Pendidikan Matematika'}</p>
-          <SocialLinks items={settings?.socials} />
+          <SocialLinks items={settings?.socials?.filter((s) =>
+            ['instagram', 'youtube', 'tiktok'].includes(s.platform),
+          )} />
           <p className="muted">
             © {new Date().getFullYear()} HIMATIKA UIN Sunan Gunung Djati Bandung
           </p>

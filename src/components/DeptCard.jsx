@@ -32,12 +32,14 @@ export default function DeptCard({ department, index }) {
           <span>Σ</span>
         )}
       </div>
-      <p className="eyebrow">
-        {department.kind === 'dph' ? 'DPH' : 'BIDANG'} // {String(index).padStart(2, '0')}
-      </p>
+      <div className="dept-meta">
+        <p className="eyebrow">
+          {department.kind === 'dph' ? 'DPH' : 'BIDANG'} // {String(index).padStart(2, '0')}
+        </p>
+        <span className="dept-badge">{department.members.length} Pengurus</span>
+      </div>
       <h3>{department.name}</h3>
-      <p>{plain(department.description) || 'Profil bidang belum ditambahkan.'}</p>
-      <span>{department.members.length} pengurus</span>
+      <p className="dept-description">{plain(department.description) || 'Profil bidang belum ditambahkan.'}</p>
       <span className="text-action">Kenali bidang</span>
     </Link>
   )

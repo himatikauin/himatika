@@ -2,7 +2,7 @@ import { useRef } from 'react'
 
 const BUTTONS = [['B', 'Tebal', '**'], ['I', 'Miring', '*'], ['U', 'Garis bawah', '__']]
 
-export default function RichTextarea({ value, onChange, rows = 5 }) {
+export default function RichTextarea({ value, onChange, rows = 5, lists = true }) {
   const ref = useRef(null)
 
   function apply(change) {
@@ -25,13 +25,12 @@ export default function RichTextarea({ value, onChange, rows = 5 }) {
     return [text.slice(0, from) + block + text.slice(to), from + block.length, from + block.length]
   })
 
-  const style = 'border-2 border-[#4A070A] bg-white px-3 py-1'
-  return <div className="grid gap-1">
-    <div className="flex flex-wrap gap-2">
-      {BUTTONS.map(([label, title, mark]) => <button key={mark} type="button" title={title} className={style} onClick={() => wrap(mark)}>{label}</button>)}
-      <button type="button" className={style} onClick={() => list(false)}>• Poin</button>
-      <button type="button" className={style} onClick={() => list(true)}>1. Nomor</button>
+  return <div className="rich-editor">
+    <div className="rich-toolbar">
+      {BUTTONS.map(([label, title, mark]) => <button key={mark} type="button" title={title} onClick={() => wrap(mark)}>{label}</button>)}
+      {lists && <><button type="button" onClick={() => list(false)}>• Poin</button>
+      <button type="button" onClick={() => list(true)}>1. Nomor</button></>}
     </div>
-    <textarea ref={ref} rows={rows} value={value} onChange={event => onChange(event.target.value)} className="border-2 p-2" />
+    <textarea ref={ref} rows={rows} value={value} onChange={event => onChange(event.target.value)} />
   </div>
 }

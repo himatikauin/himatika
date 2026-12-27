@@ -110,7 +110,7 @@ export default function DepartmentPage({ data }) {
               ))}
             </ul>
           ) : (
-            <Empty>Informasi tanggung jawab belum tersedia.</Empty>
+            <Empty>Informasi tugas dan wewenang belum tersedia.</Empty>
           )}
         </section>
         <section className="department-programs">

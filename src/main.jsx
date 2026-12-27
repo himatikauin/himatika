@@ -10,6 +10,7 @@ import './department-layout.css'
 import './event-summary.css'
 import './card-thumbnail-overlay.css'
 import App from './App.jsx'
+import './revisions.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

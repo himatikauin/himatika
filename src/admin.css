@@ -5,3 +5,52 @@
 .admin label{font-weight:600;line-height:1.6}.admin :is(input:not([type=checkbox],[type=radio]),select,textarea){min-height:44px;min-width:0;padding:10px 12px;border:1.5px solid var(--color-primary-deep);background:var(--color-bg-surface);font-weight:400}
 .admin button{min-height:40px;font-weight:600;transition:transform .15s}.admin button:hover:not(:disabled){transform:translate(2px,2px)}
 .admin :is(.text-xs,.text-sm){font-size:13px}.admin table{width:100%}.admin :is(td,th){padding:10px;text-align:left;border-bottom:1px solid var(--color-border-subtle)}
+
+/* Satu bahasa desain: garis 2px, bayangan tegas, dan bagian yang saling menyambung */
+.admin { --line: 2px solid var(--color-primary-deep); --lift: 4px 4px 0 var(--color-primary-deep); }
+.admin > header { border-bottom: var(--line); }
+.admin :is(input:not([type=checkbox],[type=radio]), select, textarea) { width: 100%; border: var(--line); border-radius: 0; }
+.admin button { border: var(--line); border-radius: 0; padding: 8px 14px; box-shadow: 3px 3px 0 var(--color-primary-deep); }
+.admin button:hover:not(:disabled) { box-shadow: 1px 1px 0 var(--color-primary-deep); }
+.admin button:disabled { opacity: .5; box-shadow: none; }
+.admin main form:not(.admin-overlay form), .admin table { border: var(--line); box-shadow: var(--lift); }
+.admin article:not(.admin-list > article) { border: var(--line); box-shadow: var(--lift); }
+.admin .admin-list { gap: 0; border: var(--line); box-shadow: var(--lift); background: var(--color-bg-surface); }
+.admin .admin-list:empty { display: none; }
+.admin .admin-list > article { border: 0; border-bottom: var(--line); }
+.admin .admin-list > article:last-child { border-bottom: 0; }
+.admin .btn-save { background: #1f7a3d; color: #fff; }
+.admin .btn-discard { background: #b3261e; color: #fff; }
+
+.admin-modal { position: relative; z-index: 40; }
+.admin-backdrop { position: fixed; inset: 0; background: #0006; }
+.admin-overlay { position: fixed; top: 4em; right: 0; bottom: 0; width: min(720px, 100%); overflow-y: auto; padding: 2em 4em; background: var(--color-bg-muted); box-shadow: 0 0 20px #00000075; }
+.admin-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; margin-bottom: 20px; border-bottom: var(--line); }
+.admin .admin-overlay h2 { font-size: 24px; margin: 0; }
+.admin .btn-close { width: 40px; height: 40px; flex: none; padding: 0; background: var(--color-bg-surface); }
+.admin-panel-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; padding-top: 18px; border-top: var(--line); }
+.admin-confirm { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: #000a; }
+.admin-confirm > div { width: min(420px, 100%); display: grid; gap: 14px; padding: 22px; background: var(--color-bg-surface); border: var(--line); box-shadow: 6px 6px 0 var(--color-primary-deep); }
+.admin-confirm p { font-size: 18px; font-weight: 700; }
+.admin-confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.admin-links { display: grid; gap: 10px; padding: 14px; border: var(--line); }
+.admin-link-row { display: grid; grid-template-columns: 1fr 1.6fr auto auto auto; gap: 8px; }
+@media (max-width: 640px) {
+  .admin-overlay { padding: 1.25em 1em; }
+  .admin-link-row { grid-template-columns: repeat(3, auto); justify-content: start; padding-bottom: 10px; border-bottom: var(--line); }
+  .admin-link-row input { grid-column: 1 / -1; }
+}
+
+/* Daftar data: latar berbeda, pemisah hanya garis atas dan bawah */
+.admin .admin-list { border: 0; box-shadow: none; background: var(--color-bg-muted); border-top: var(--line); }
+.admin .admin-list > article, .admin .admin-list > article:last-child { border: 0; border-bottom: var(--line); box-shadow: none; background: transparent; }
+
+/* Editor teks: satu kotak, toolbar dan isian dipisah garis */
+.rich-editor { border: var(--line); background: var(--color-bg-surface); }
+.rich-toolbar { display: flex; flex-wrap: wrap; border-bottom: var(--line); }
+.admin .rich-toolbar button, .admin .rich-toolbar button:hover:not(:disabled) { border: 0; border-right: var(--line); box-shadow: none; transform: none; background: transparent; min-width: 44px; }
+.admin .rich-toolbar button:hover:not(:disabled) { background: var(--color-bg-muted); }
+.admin .rich-editor textarea { display: block; border: 0; background: transparent; resize: vertical; }
+
+/* Tombol berlatar gelap selalu berteks terang */
+.admin :is(button, a)[class*="bg-[#8C0F15]"], .admin :is(button, a)[class*="bg-[#4A070A]"], .admin .text-white { color: #fff; }

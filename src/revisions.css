@@ -1,0 +1,22 @@
+/* Revisi tampilan. Diimpor paling akhir di main.jsx. */
+@media (max-width: 640px) { html .eyebrow { font-size: 12px !important; } }
+
+.department-profile .department-group-photo > .department-photo-logo { background: transparent; border: 0; box-shadow: none; padding: 0; }
+
+.profile-cabinet-photo { margin: 18px 0 12px; padding: 0; border: var(--border-brutal); box-shadow: var(--shadow-brutal-md); overflow: hidden; background: var(--color-bg-muted); }
+
+@media (min-width: 641px) { :has(> .dept-card) { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)) !important; } }
+html .dept-card { padding: 14px; min-height: 0; gap: 8px; }
+html .dept-card .dept-symbol { height: auto; min-height: 0; aspect-ratio: 16 / 10; }
+html .dept-card h3 { font-size: 1.5em; margin: 0; }
+.dept-meta { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+html .dept-meta .eyebrow { margin: 0; padding: 0; border: 0; width: auto; }
+.dept-badge { background: var(--color-accent); color: var(--color-bg-base); border-radius: 20px; padding: 2px 8px; font-size: 12px; white-space: nowrap; }
+html .dept-card .dept-description { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; min-height: 0; margin: 20px 0 0; font-size: 12px; }
+
+.link-tree { max-width: 560px; margin-inline: auto; padding-top: 32px; }
+.link-tree .social-links { display: grid; gap: 14px; }
+.link-tree .social-links a { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px 18px; border: 2px solid var(--color-primary-deep); box-shadow: 4px 4px 0 var(--color-primary-deep); background: var(--color-bg-surface); color: var(--color-primary-deep); font-weight: 700; text-align: center; overflow-wrap: anywhere; }
+.link-tree .social-links svg { width: 20px; height: 20px; flex: none; }
+
+html .card-thumbnail > .department-thumbnail-logo { background: transparent; border: 0; box-shadow: none; padding: 0; }
